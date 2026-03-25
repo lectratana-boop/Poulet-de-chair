@@ -3,1631 +3,1297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AkohoChair – App Élevage Poulet de Chair Madagascar</title>
+<title>Akoho-Chair — Élevage Poulet de Chair Madagascar</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    font-family:'Poppins',sans-serif;
-    background: linear-gradient(135deg,#0a1628 0%,#1a2940 50%,#0d1f3c 100%);
-    min-height:100vh;
-    color:#fff;
-    overflow-x:hidden;
-  }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0a1628,#1a2940,#0d1f3c);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  color:#fff;
+}
 
-  /* ===== HEADER SHOWCASE ===== */
-  .showcase-header {
-    text-align:center;
-    padding:60px 20px 30px;
-    position:relative;
-  }
-  .showcase-header::before {
-    content:'';
-    position:absolute;
-    top:0; left:50%;
-    transform:translateX(-50%);
-    width:600px; height:600px;
-    background:radial-gradient(circle,rgba(34,197,94,0.15),transparent 70%);
-    pointer-events:none;
-  }
-  .app-logo-main {
-    width:90px; height:90px;
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    border-radius:22px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    font-size:42px;
-    margin-bottom:20px;
-    box-shadow:0 10px 40px rgba(34,197,94,0.4);
-    position:relative;
-  }
-  .showcase-header h1 {
-    font-size:42px;
-    font-weight:800;
-    background:linear-gradient(135deg,#22c55e,#86efac,#fbbf24);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    letter-spacing:-1px;
-  }
-  .showcase-header p {
-    color:rgba(255,255,255,0.6);
-    font-size:16px;
-    margin-top:8px;
-    font-weight:300;
-  }
-  .showcase-header .badge-row {
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    margin-top:20px;
-    flex-wrap:wrap;
-  }
-  .badge-item {
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.1);
-    padding:6px 16px;
-    border-radius:20px;
-    font-size:12px;
-    color:rgba(255,255,255,0.7);
-    backdrop-filter:blur(10px);
-  }
-  .badge-item i { margin-right:6px; color:#22c55e; }
+/* ===== TITLE ABOVE PHONE ===== */
+.app-title-bar{
+  text-align:center;
+  margin-bottom:24px;
+}
+.app-title-bar h1{
+  font-size:28px;font-weight:800;
+  background:linear-gradient(135deg,#22c55e,#86efac,#fbbf24);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.app-title-bar p{color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px;}
 
-  /* ===== NAVIGATION TABS ===== */
-  .screen-nav {
-    display:flex;
-    justify-content:center;
-    gap:8px;
-    padding:20px;
-    flex-wrap:wrap;
-    max-width:800px;
-    margin:0 auto;
-  }
-  .nav-btn {
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.1);
-    color:rgba(255,255,255,0.6);
-    padding:8px 18px;
-    border-radius:12px;
-    font-family:'Poppins',sans-serif;
-    font-size:13px;
-    cursor:pointer;
-    transition:all 0.3s;
-    font-weight:500;
-  }
-  .nav-btn:hover, .nav-btn.active {
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    color:#fff;
-    border-color:#22c55e;
-    box-shadow:0 4px 20px rgba(34,197,94,0.4);
-    transform:translateY(-2px);
-  }
+/* ===== PHONE ===== */
+.phone{
+  width:375px;height:812px;
+  background:#000;border-radius:50px;padding:10px;
+  position:relative;
+  box-shadow:0 0 0 2px #333,0 0 0 5px #111,0 40px 80px rgba(0,0,0,0.5),0 0 120px rgba(34,197,94,0.08);
+}
+.screen{
+  width:100%;height:100%;border-radius:42px;overflow:hidden;
+  position:relative;background:#f0fdf4;
+}
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:150px;height:30px;background:#000;border-radius:0 0 18px 18px;z-index:200;
+}
+.notch::after{
+  content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);
+  width:10px;height:10px;background:#1a1a2e;border-radius:50%;border:2px solid #333;
+}
+.status-bar{
+  position:absolute;top:0;left:0;right:0;height:48px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 30px 4px;font-size:12px;font-weight:600;z-index:150;
+  color:#fff;
+}
+.status-bar .icons{display:flex;gap:5px;font-size:12px;}
 
-  /* ===== PHONE CONTAINER ===== */
-  .phone-display {
-    display:flex;
-    justify-content:center;
-    padding:40px 20px;
-  }
-  .phone-frame {
-    width:375px;
-    height:812px;
-    background:#000;
-    border-radius:50px;
-    padding:12px;
-    position:relative;
-    box-shadow:
-      0 0 0 2px #333,
-      0 0 0 4px #1a1a1a,
-      0 30px 80px rgba(0,0,0,0.6),
-      0 0 100px rgba(34,197,94,0.1);
-  }
-  .phone-screen {
-    width:100%;
-    height:100%;
-    border-radius:40px;
-    overflow:hidden;
-    position:relative;
-    background:#f0fdf4;
-  }
-  .phone-notch {
-    position:absolute;
-    top:0; left:50%;
-    transform:translateX(-50%);
-    width:160px; height:34px;
-    background:#000;
-    border-radius:0 0 20px 20px;
-    z-index:100;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-  }
-  .notch-cam {
-    width:12px; height:12px;
-    background:#1a1a2e;
-    border-radius:50%;
-    border:2px solid #333;
-  }
+/* ===== ALL PAGES ===== */
+.page{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  display:none;overflow-y:auto;
+  border-radius:42px;
+}
+.page.active{display:block;}
+.page::-webkit-scrollbar{display:none;}
 
-  /* Status bar */
-  .status-bar {
-    height:50px;
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    padding:0 28px 6px;
-    font-size:12px;
-    font-weight:600;
-    z-index:50;
-    position:relative;
-  }
-  .status-bar .time { font-size:15px; font-weight:700; }
-  .status-bar .icons { display:flex; gap:6px; font-size:13px; }
+/* ===== PAGE: SPLASH ===== */
+#splash{
+  background:linear-gradient(160deg,#052e16 0%,#14532d 40%,#166534 70%,#22c55e 100%);
+  display:flex !important;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  cursor:pointer;
+}
+#splash.active{display:flex !important;}
+.splash-glow{
+  position:absolute;top:20%;left:50%;transform:translateX(-50%);
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(134,239,172,0.2),transparent 70%);
+  pointer-events:none;
+}
+.splash-logo-box{
+  width:140px;height:140px;
+  background:linear-gradient(135deg,#22c55e,#fbbf24);
+  border-radius:38px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  margin-bottom:28px;animation:float 3s ease-in-out infinite;
+  position:relative;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.splash-logo-box .chicken{font-size:60px;line-height:1;}
+.splash-logo-box .chair-text{
+  font-size:10px;font-weight:800;color:#052e16;
+  background:rgba(255,255,255,0.3);padding:2px 8px;border-radius:4px;margin-top:4px;
+}
+#splash h1{font-size:32px;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1.1;}
+#splash h1 span{color:#fbbf24;}
+#splash .tagline-fr{font-size:14px;color:rgba(255,255,255,0.8);margin-top:8px;font-weight:400;}
+#splash .tagline-mg{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;font-style:italic;}
+.splash-loader{
+  width:60px;height:4px;background:rgba(255,255,255,0.15);
+  border-radius:10px;overflow:hidden;margin-top:40px;
+}
+.splash-loader .bar{
+  width:40%;height:100%;background:#fff;border-radius:10px;
+  animation:loading 1.2s infinite;
+}
+@keyframes loading{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+.splash-tap{
+  position:absolute;bottom:100px;
+  font-size:13px;color:rgba(255,255,255,0.4);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:0.4}50%{opacity:1}}
+.splash-creator{
+  position:absolute;bottom:50px;
+  display:flex;align-items:center;gap:8px;
+}
+.creator-logo{
+  width:32px;height:32px;background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;color:#052e16;
+}
+.creator-name{font-size:11px;color:rgba(255,255,255,0.4);}
+.creator-name strong{color:rgba(255,255,255,0.7);display:block;font-size:12px;}
 
-  /* ===== SCREEN PAGES ===== */
-  .screen-page {
-    display:none;
-    height:calc(100% - 0px);
-    overflow-y:auto;
-    position:relative;
-  }
-  .screen-page.active { display:block; }
-  .screen-page::-webkit-scrollbar { display:none; }
+/* ===== PAGE: LOGIN ===== */
+#login{
+  background:linear-gradient(180deg,#052e16 0%,#14532d 35%,#f0fdf4 35%);
+}
+.login-top{
+  padding:60px 30px 50px;text-align:center;color:#fff;
+}
+.login-app-icon{
+  width:70px;height:70px;
+  background:linear-gradient(135deg,#22c55e,#fbbf24);
+  border-radius:20px;display:inline-flex;flex-direction:column;
+  align-items:center;justify-content:center;margin-bottom:16px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+.login-app-icon .ch{font-size:32px;}
+.login-top h2{font-size:22px;font-weight:700;}
+.login-top p{font-size:12px;opacity:0.7;margin-top:4px;}
+.login-form-card{
+  background:#fff;margin:0 20px;border-radius:24px;
+  padding:28px 22px;box-shadow:0 10px 40px rgba(0,0,0,0.08);
+  position:relative;
+}
+.lang-toggle{
+  position:absolute;top:14px;right:16px;
+  display:flex;gap:4px;
+}
+.lang-btn{
+  padding:4px 10px;border-radius:6px;font-size:10px;font-weight:600;
+  border:none;cursor:pointer;transition:all 0.3s;
+}
+.lang-btn.active{background:#22c55e;color:#fff;}
+.lang-btn:not(.active){background:#f0f0f0;color:#666;}
+.input-group{margin-bottom:16px;}
+.input-group label{
+  font-size:11px;font-weight:600;color:#374151;display:block;margin-bottom:6px;
+}
+.input-field{
+  width:100%;height:50px;border:2px solid #e5e7eb;border-radius:14px;
+  padding:0 16px;font-size:14px;font-family:'Poppins',sans-serif;
+  background:#f9fafb;outline:none;transition:border 0.3s;
+  display:flex;align-items:center;
+}
+.input-field:focus{border-color:#22c55e;}
+.input-field i{color:#22c55e;margin-right:10px;font-size:16px;}
+.input-field input{
+  border:none;background:none;outline:none;font-family:'Poppins',sans-serif;
+  font-size:14px;color:#1a1a1a;width:100%;height:100%;
+}
+.input-field input::placeholder{color:#9ca3af;}
+.phone-prefix{
+  font-weight:600;color:#374151;margin-right:8px;font-size:14px;
+  border-right:2px solid #e5e7eb;padding-right:10px;
+}
+.login-btn{
+  width:100%;height:54px;border:none;border-radius:16px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#fff;font-size:16px;font-weight:700;
+  font-family:'Poppins',sans-serif;cursor:pointer;
+  box-shadow:0 6px 25px rgba(34,197,94,0.4);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:8px;transition:transform 0.2s;
+}
+.login-btn:hover{transform:scale(1.02);}
+.login-btn:active{transform:scale(0.98);}
+.login-footer{
+  text-align:center;margin-top:20px;
+}
+.login-footer p{font-size:11px;color:#9ca3af;}
+.login-footer a{color:#22c55e;font-weight:600;text-decoration:none;}
+.login-creator{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:30px;
+}
+.login-creator .cr-logo{
+  width:24px;height:24px;background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:900;color:#052e16;
+}
+.login-creator span{font-size:10px;color:#9ca3af;}
+.login-creator strong{color:#374151;}
 
-  /* ===== SCREEN 1: SPLASH ===== */
-  .splash-screen {
-    background:linear-gradient(180deg,#052e16 0%,#14532d 40%,#166534 100%);
-    display:flex !important;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    color:#fff;
-  }
-  .splash-screen .status-bar { position:absolute; top:0; left:0; right:0; color:#fff; }
-  .splash-logo {
-    width:130px; height:130px;
-    background:linear-gradient(135deg,#22c55e,#eab308);
-    border-radius:35px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:65px;
-    box-shadow:0 20px 60px rgba(0,0,0,0.3);
-    margin-bottom:30px;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { transform:scale(1); }
-    50% { transform:scale(1.05); }
-  }
-  .splash-screen h1 {
-    font-size:36px;
-    font-weight:800;
-    letter-spacing:-1px;
-    margin-bottom:8px;
-  }
-  .splash-screen .tagline {
-    font-size:14px;
-    opacity:0.7;
-    font-weight:300;
-    margin-bottom:40px;
-  }
-  .splash-loader {
-    width:50px; height:4px;
-    background:rgba(255,255,255,0.2);
-    border-radius:4px;
-    overflow:hidden;
-  }
-  .splash-loader::after {
-    content:'';
-    display:block;
-    width:60%;
-    height:100%;
-    background:#22c55e;
-    border-radius:4px;
-    animation: load 1.5s infinite;
-  }
-  @keyframes load {
-    0% { transform:translateX(-100%); }
-    100% { transform:translateX(180%); }
-  }
-  .splash-footer {
-    position:absolute;
-    bottom:50px;
-    font-size:11px;
-    opacity:0.4;
-  }
+/* ===== PAGE: DASHBOARD ===== */
+#dashboard{background:#f0fdf4;}
+.dash-head{
+  background:linear-gradient(135deg,#052e16,#14532d,#166534);
+  padding:55px 22px 24px;border-radius:0 0 32px 32px;color:#fff;
+}
+.dash-user-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.dash-avatar{
+  width:46px;height:46px;background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:16px;color:#052e16;
+}
+.dash-user-info{margin-left:12px;flex:1;}
+.dash-user-info .greet{font-size:11px;opacity:0.7;}
+.dash-user-info .uname{font-size:16px;font-weight:700;}
+.dash-notif{
+  width:42px;height:42px;background:rgba(255,255,255,0.1);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:17px;position:relative;cursor:pointer;
+}
+.dash-notif .dot{
+  position:absolute;top:8px;right:9px;width:8px;height:8px;
+  background:#ef4444;border-radius:50%;border:2px solid #14532d;
+}
+.dash-summary{
+  background:rgba(255,255,255,0.08);border-radius:18px;padding:18px;
+  backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);
+}
+.dash-summary-title{font-size:12px;opacity:0.7;margin-bottom:10px;}
+.dash-stats-row{display:flex;justify-content:space-around;text-align:center;}
+.ds-item .ds-val{font-size:22px;font-weight:800;}
+.ds-item .ds-lbl{font-size:9px;opacity:0.6;display:block;margin-top:2px;}
+.ds-val.g{color:#86efac;} .ds-val.y{color:#fbbf24;} .ds-val.r{color:#fca5a5;}
 
-  /* ===== SCREEN 2: LOGIN ===== */
-  .login-screen {
-    background:linear-gradient(180deg,#052e16 0%,#14532d 30%,#f0fdf4 30%);
-  }
-  .login-header {
-    text-align:center;
-    padding:60px 30px 40px;
-    color:#fff;
-  }
-  .login-header .icon-circle {
-    width:70px; height:70px;
-    background:rgba(255,255,255,0.15);
-    border-radius:50%;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    font-size:30px;
-    margin-bottom:16px;
-    backdrop-filter:blur(10px);
-  }
-  .login-header h2 { font-size:24px; font-weight:700; }
-  .login-header p { font-size:13px; opacity:0.8; margin-top:4px; }
-  .login-body {
-    background:#fff;
-    margin:0 20px;
-    border-radius:24px;
-    padding:30px 24px;
-    box-shadow:0 10px 40px rgba(0,0,0,0.1);
-  }
-  .form-group {
-    margin-bottom:18px;
-  }
-  .form-group label {
-    font-size:12px;
-    font-weight:600;
-    color:#374151;
-    display:block;
-    margin-bottom:6px;
-  }
-  .form-input {
-    width:100%;
-    height:48px;
-    border:2px solid #e5e7eb;
-    border-radius:14px;
-    padding:0 16px;
-    font-size:14px;
-    display:flex;
-    align-items:center;
-    color:#9ca3af;
-    background:#f9fafb;
-    gap:10px;
-  }
-  .form-input i { color:#22c55e; }
-  .btn-primary {
-    width:100%;
-    height:52px;
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    border:none;
-    border-radius:16px;
-    color:#fff;
-    font-size:16px;
-    font-weight:700;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    box-shadow:0 6px 20px rgba(34,197,94,0.4);
-    margin-top:10px;
-  }
-  .btn-secondary {
-    width:100%;
-    height:48px;
-    background:transparent;
-    border:2px solid #e5e7eb;
-    border-radius:16px;
-    color:#374151;
-    font-size:14px;
-    font-weight:600;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    margin-top:12px;
-  }
-  .divider {
-    text-align:center;
-    color:#9ca3af;
-    font-size:12px;
-    margin:16px 0;
-    position:relative;
-  }
-  .divider::before, .divider::after {
-    content:'';
-    position:absolute;
-    top:50%;
-    width:35%;
-    height:1px;
-    background:#e5e7eb;
-  }
-  .divider::before { left:0; }
-  .divider::after { right:0; }
+/* Dashboard lang switch */
+.dash-lang{
+  display:flex;justify-content:center;gap:6px;padding:14px 20px 0;
+}
+.dl-btn{
+  padding:6px 16px;border-radius:8px;font-size:11px;font-weight:600;
+  border:none;cursor:pointer;transition:all 0.3s;
+}
+.dl-btn.active{background:#22c55e;color:#fff;}
+.dl-btn:not(.active){background:#e5e7eb;color:#666;}
 
-  /* ===== SCREEN 3: DASHBOARD ===== */
-  .dashboard-screen { background:#f0fdf4; }
-  .dash-header {
-    background:linear-gradient(135deg,#052e16,#166534);
-    padding:55px 24px 30px;
-    border-radius:0 0 30px 30px;
-    color:#fff;
-  }
-  .dash-top-row {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:20px;
-  }
-  .user-info { display:flex; align-items:center; gap:12px; }
-  .user-avatar {
-    width:45px; height:45px;
-    background:linear-gradient(135deg,#22c55e,#eab308);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:18px;
-    font-weight:700;
-  }
-  .user-info .greeting { font-size:12px; opacity:0.7; }
-  .user-info .name { font-size:16px; font-weight:700; }
-  .notif-bell {
-    width:42px; height:42px;
-    background:rgba(255,255,255,0.12);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:18px;
-    position:relative;
-  }
-  .notif-dot {
-    position:absolute;
-    top:8px; right:10px;
-    width:8px; height:8px;
-    background:#ef4444;
-    border-radius:50%;
-    border:2px solid #166534;
-  }
-  .summary-card {
-    background:rgba(255,255,255,0.1);
-    border-radius:20px;
-    padding:20px;
-    backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,0.1);
-  }
-  .summary-card h3 {
-    font-size:13px;
-    opacity:0.8;
-    font-weight:400;
-    margin-bottom:12px;
-  }
-  .summary-stats {
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:12px;
-    text-align:center;
-  }
-  .stat-item .number {
-    font-size:22px;
-    font-weight:800;
-    display:block;
-  }
-  .stat-item .label {
-    font-size:10px;
-    opacity:0.6;
-    display:block;
-    margin-top:2px;
-  }
-  .stat-item .number.green { color:#86efac; }
-  .stat-item .number.yellow { color:#fbbf24; }
-  .stat-item .number.red { color:#fca5a5; }
+/* Menu Grid */
+.menu-section{padding:10px 18px 0;}
+.menu-section-title{
+  font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:14px;
+  display:flex;align-items:center;gap:6px;
+}
+.menu-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.menu-card{
+  background:#fff;border-radius:20px;padding:18px 14px;
+  text-align:center;cursor:pointer;
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+  border:2px solid transparent;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.menu-card:hover{transform:translateY(-3px);border-color:#22c55e;box-shadow:0 8px 25px rgba(34,197,94,0.15);}
+.menu-card:active{transform:scale(0.97);}
+.mc-icon{
+  width:56px;height:56px;border-radius:16px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:10px;
+}
+.mc-icon.c1{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#16a34a;}
+.mc-icon.c2{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#2563eb;}
+.mc-icon.c3{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#d97706;}
+.mc-icon.c4{background:linear-gradient(135deg,#fee2e2,#fecaca);color:#dc2626;}
+.mc-icon.c5{background:linear-gradient(135deg,#f3e8ff,#e9d5ff);color:#9333ea;}
+.mc-icon.c6{background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0284c7;}
+.mc-title{font-size:13px;font-weight:700;color:#1a1a1a;}
+.mc-sub{font-size:10px;color:#6b7280;margin-top:2px;}
+.mc-badge{
+  position:absolute;top:10px;right:10px;
+  background:#ef4444;color:#fff;font-size:8px;font-weight:700;
+  padding:2px 6px;border-radius:6px;
+}
 
-  /* Progress */
-  .progress-section {
-    margin-top:16px;
-  }
-  .progress-row {
-    display:flex;
-    justify-content:space-between;
-    font-size:11px;
-    margin-bottom:6px;
-    opacity:0.8;
-  }
-  .progress-bar {
-    height:8px;
-    background:rgba(255,255,255,0.15);
-    border-radius:10px;
-    overflow:hidden;
-  }
-  .progress-fill {
-    height:100%;
-    border-radius:10px;
-    background:linear-gradient(90deg,#22c55e,#86efac);
-  }
+/* Bottom Nav */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;height:82px;
+  background:#fff;border-top:1px solid #eee;
+  display:flex;align-items:flex-start;justify-content:space-around;
+  padding-top:8px;z-index:100;
+  border-radius:0 0 42px 42px;
+}
+.bnav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:9px;color:#9ca3af;cursor:pointer;transition:color 0.3s;
+  padding:4px 8px;
+}
+.bnav-item.active{color:#16a34a;}
+.bnav-item i{font-size:19px;}
+.bnav-center{
+  margin-top:-22px;
+}
+.bnav-center-btn{
+  width:52px;height:52px;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:22px;
+  box-shadow:0 4px 18px rgba(34,197,94,0.4);
+  border:4px solid #fff;cursor:pointer;
+  transition:transform 0.2s;
+}
+.bnav-center-btn:hover{transform:scale(1.1);}
 
-  /* Quick Actions */
-  .quick-actions {
-    padding:24px 20px 10px;
-  }
-  .section-title {
-    font-size:16px;
-    font-weight:700;
-    color:#1a1a1a;
-    margin-bottom:16px;
-  }
-  .action-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-  }
-  .action-card {
-    background:#fff;
-    border-radius:20px;
-    padding:20px 16px;
-    text-align:center;
-    box-shadow:0 2px 12px rgba(0,0,0,0.04);
-    border:1px solid #f0f0f0;
-    transition: transform 0.2s;
-  }
-  .action-card:hover { transform:translateY(-2px); }
-  .action-icon {
-    width:50px; height:50px;
-    border-radius:16px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    font-size:22px;
-    margin-bottom:10px;
-  }
-  .action-icon.green { background:#dcfce7; color:#16a34a; }
-  .action-icon.orange { background:#fff7ed; color:#ea580c; }
-  .action-icon.blue { background:#dbeafe; color:#2563eb; }
-  .action-icon.purple { background:#f3e8ff; color:#9333ea; }
-  .action-icon.red { background:#fee2e2; color:#dc2626; }
-  .action-icon.yellow { background:#fef9c3; color:#ca8a04; }
-  .action-card .title {
-    font-size:13px;
-    font-weight:600;
-    color:#1a1a1a;
-  }
-  .action-card .sub {
-    font-size:10px;
-    color:#9ca3af;
-    margin-top:2px;
-  }
+/* ===== SUBPAGES ===== */
+.subpage-head{
+  background:linear-gradient(135deg,#052e16,#166534);
+  padding:55px 20px 22px;color:#fff;
+  display:flex;align-items:center;gap:14px;
+}
+.back-btn{
+  width:38px;height:38px;background:rgba(255,255,255,0.12);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;cursor:pointer;transition:background 0.3s;flex-shrink:0;
+}
+.back-btn:hover{background:rgba(255,255,255,0.25);}
+.subpage-head h2{font-size:18px;font-weight:700;flex:1;}
+.subpage-head .head-icon{font-size:28px;}
 
-  /* Alert banner */
-  .alert-banner {
-    margin:16px 20px 0;
-    background:linear-gradient(135deg,#fef3c7,#fde68a);
-    border-radius:16px;
-    padding:14px 16px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    border:1px solid #f59e0b;
-  }
-  .alert-banner i { font-size:24px; color:#d97706; }
-  .alert-banner .alert-text { font-size:12px; color:#92400e; line-height:1.4; }
-  .alert-banner .alert-text strong { display:block; font-size:13px; color:#78350f; }
+.sub-content{padding:16px 18px 100px;}
 
-  /* Bottom Nav */
-  .bottom-nav {
-    position:absolute;
-    bottom:0; left:0; right:0;
-    height:85px;
-    background:#fff;
-    border-top:1px solid #f0f0f0;
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-around;
-    padding-top:10px;
-    border-radius:0 0 40px 40px;
-    z-index:50;
-  }
-  .nav-item {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-    font-size:10px;
-    color:#9ca3af;
-    cursor:pointer;
-  }
-  .nav-item.active { color:#16a34a; }
-  .nav-item i { font-size:20px; }
-  .nav-item.center-btn i {
-    width:50px; height:50px;
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    font-size:22px;
-    box-shadow:0 4px 15px rgba(34,197,94,0.4);
-    margin-top:-20px;
-  }
+/* Info Cards */
+.info-card{
+  background:#fff;border-radius:18px;padding:18px;
+  margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.04);
+}
+.info-card h3{
+  font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.info-card h3 i{color:#22c55e;}
+.info-card p{font-size:12px;color:#4b5563;line-height:1.7;}
+.info-card .mg{font-size:11px;color:#16a34a;font-style:italic;margin-top:6px;line-height:1.6;}
 
-  /* ===== SCREEN 4: ELEVAGES ===== */
-  .elevage-screen { background:#f0fdf4; }
-  .page-header {
-    padding:55px 24px 20px;
-    background:#fff;
-    border-bottom:1px solid #f0f0f0;
-  }
-  .page-header h2 { font-size:22px; font-weight:700; color:#1a1a1a; }
-  .page-header p { font-size:13px; color:#6b7280; margin-top:2px; }
-  .page-header .top { display:flex; justify-content:space-between; align-items:center; }
-  .add-btn {
-    width:40px; height:40px;
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    border-radius:12px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    font-size:18px;
-    box-shadow:0 4px 15px rgba(34,197,94,0.3);
-  }
-  .elevage-list { padding:20px; }
-  .lot-card {
-    background:#fff;
-    border-radius:20px;
-    padding:20px;
-    margin-bottom:14px;
-    box-shadow:0 2px 12px rgba(0,0,0,0.04);
-    border:1px solid #f0f0f0;
-  }
-  .lot-top {
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    margin-bottom:14px;
-  }
-  .lot-badge {
-    padding:4px 12px;
-    border-radius:8px;
-    font-size:11px;
-    font-weight:600;
-  }
-  .lot-badge.active { background:#dcfce7; color:#16a34a; }
-  .lot-badge.soon { background:#fef9c3; color:#ca8a04; }
-  .lot-badge.done { background:#e5e7eb; color:#6b7280; }
-  .lot-title { font-size:16px; font-weight:700; color:#1a1a1a; }
-  .lot-sub { font-size:12px; color:#6b7280; margin-top:2px; }
-  .lot-stats {
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:10px;
-    background:#f8fdf9;
-    border-radius:14px;
-    padding:14px;
-    margin-bottom:14px;
-  }
-  .lot-stat { text-align:center; }
-  .lot-stat .val { font-size:18px; font-weight:700; color:#1a1a1a; }
-  .lot-stat .lbl { font-size:10px; color:#6b7280; display:block; margin-top:2px; }
-  .lot-progress {
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .lot-progress .bar {
-    flex:1;
-    height:8px;
-    background:#e5e7eb;
-    border-radius:10px;
-    overflow:hidden;
-  }
-  .lot-progress .fill {
-    height:100%;
-    border-radius:10px;
-    background:linear-gradient(90deg,#22c55e,#86efac);
-  }
-  .lot-progress span {
-    font-size:12px;
-    font-weight:600;
-    color:#16a34a;
-  }
+/* Whiteboard Video */
+.video-card{
+  background:#fff;border-radius:18px;overflow:hidden;
+  margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,0.04);
+}
+.video-thumb{
+  width:100%;height:170px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;cursor:pointer;
+}
+.video-thumb.vt1{background:linear-gradient(135deg,#065f46,#059669);}
+.video-thumb.vt2{background:linear-gradient(135deg,#92400e,#d97706);}
+.video-thumb.vt3{background:linear-gradient(135deg,#1e40af,#3b82f6);}
+.video-thumb.vt4{background:linear-gradient(135deg,#7c2d12,#ea580c);}
+.video-thumb.vt5{background:linear-gradient(135deg,#581c87,#9333ea);}
+.video-thumb.vt6{background:linear-gradient(135deg,#0c4a6e,#0ea5e9);}
+.play-circle{
+  width:60px;height:60px;background:rgba(255,255,255,0.2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:24px;color:#fff;backdrop-filter:blur(5px);
+  border:2px solid rgba(255,255,255,0.4);margin-bottom:10px;
+  transition:transform 0.3s;
+}
+.video-thumb:hover .play-circle{transform:scale(1.15);}
+.video-label{font-size:12px;color:rgba(255,255,255,0.9);font-weight:600;}
+.video-duration{
+  position:absolute;bottom:10px;right:12px;
+  background:rgba(0,0,0,0.6);padding:2px 8px;border-radius:4px;
+  font-size:10px;color:#fff;
+}
+.wb-badge{
+  position:absolute;top:10px;left:10px;
+  background:rgba(255,255,255,0.15);padding:3px 10px;border-radius:6px;
+  font-size:9px;color:#fff;font-weight:600;backdrop-filter:blur(5px);
+}
+.video-info{padding:14px 16px;}
+.video-info h4{font-size:14px;font-weight:700;color:#1a1a1a;}
+.video-info p{font-size:11px;color:#6b7280;margin-top:4px;line-height:1.5;}
 
-  /* ===== SCREEN 5: ALIMENTATION ===== */
-  .alim-screen { background:#f0fdf4; }
-  .calc-card {
-    background:#fff;
-    margin:16px 20px;
-    border-radius:20px;
-    padding:20px;
-    box-shadow:0 2px 12px rgba(0,0,0,0.04);
-  }
-  .calc-card h3 {
-    font-size:15px;
-    font-weight:700;
-    color:#1a1a1a;
-    margin-bottom:16px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .calc-card h3 i { color:#22c55e; }
-  .calc-row {
-    display:flex;
-    gap:10px;
-    margin-bottom:12px;
-  }
-  .calc-input {
-    flex:1;
-    background:#f0fdf4;
-    border:2px solid #dcfce7;
-    border-radius:12px;
-    padding:12px;
-    text-align:center;
-  }
-  .calc-input .value { font-size:22px; font-weight:700; color:#16a34a; }
-  .calc-input .unit { font-size:10px; color:#6b7280; display:block; margin-top:2px; }
-  .feed-schedule {
-    margin:0 20px;
-  }
-  .feed-item {
-    background:#fff;
-    border-radius:16px;
-    padding:16px;
-    margin-bottom:10px;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.03);
-  }
-  .feed-phase {
-    width:48px; height:48px;
-    border-radius:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:11px;
-    font-weight:700;
-    color:#fff;
-    text-align:center;
-    line-height:1.1;
-  }
-  .feed-phase.s1 { background:linear-gradient(135deg,#3b82f6,#2563eb); }
-  .feed-phase.s2 { background:linear-gradient(135deg,#f59e0b,#d97706); }
-  .feed-phase.s3 { background:linear-gradient(135deg,#ef4444,#dc2626); }
-  .feed-info .feed-name { font-size:14px; font-weight:600; color:#1a1a1a; }
-  .feed-info .feed-detail { font-size:11px; color:#6b7280; }
-  .feed-qty {
-    margin-left:auto;
-    text-align:right;
-  }
-  .feed-qty .qty { font-size:16px; font-weight:700; color:#16a34a; }
-  .feed-qty .qlbl { font-size:10px; color:#6b7280; }
+/* Steps */
+.step-list{margin-top:10px;}
+.step-item{
+  display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;
+}
+.step-num{
+  width:28px;height:28px;flex-shrink:0;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;
+}
+.step-text{font-size:12px;color:#374151;line-height:1.6;flex:1;}
+.step-text strong{color:#1a1a1a;}
 
-  /* ===== SCREEN 6: SANTÉ ===== */
-  .sante-screen { background:#f0fdf4; }
-  .vacc-timeline { padding:0 20px 20px; }
-  .vacc-item {
-    display:flex;
-    gap:14px;
-    margin-bottom:6px;
-    position:relative;
-  }
-  .vacc-line {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-  }
-  .vacc-dot {
-    width:16px; height:16px;
-    border-radius:50%;
-    border:3px solid #22c55e;
-    background:#fff;
-    z-index:2;
-    flex-shrink:0;
-  }
-  .vacc-dot.done { background:#22c55e; }
-  .vacc-dot.pending { border-color:#d97706; }
-  .vacc-dot.future { border-color:#d1d5db; }
-  .vacc-connector {
-    width:2px;
-    flex:1;
-    background:#e5e7eb;
-    min-height:20px;
-  }
-  .vacc-content {
-    background:#fff;
-    border-radius:14px;
-    padding:14px;
-    flex:1;
-    margin-bottom:8px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.03);
-  }
-  .vacc-content.done-card { border-left:3px solid #22c55e; }
-  .vacc-content.pending-card { border-left:3px solid #d97706; background:#fffbeb; }
-  .vacc-content.future-card { border-left:3px solid #d1d5db; opacity:0.7; }
-  .vacc-day { font-size:11px; font-weight:600; color:#22c55e; }
-  .vacc-content.pending-card .vacc-day { color:#d97706; }
-  .vacc-content.future-card .vacc-day { color:#9ca3af; }
-  .vacc-name { font-size:14px; font-weight:600; color:#1a1a1a; margin-top:2px; }
-  .vacc-desc { font-size:11px; color:#6b7280; margin-top:2px; }
-  .vacc-status-badge {
-    display:inline-block;
-    padding:2px 10px;
-    border-radius:6px;
-    font-size:10px;
-    font-weight:600;
-    margin-top:6px;
-  }
-  .vacc-status-badge.ok { background:#dcfce7; color:#16a34a; }
-  .vacc-status-badge.warn { background:#fef3c7; color:#d97706; }
+/* Table */
+.data-table{
+  width:100%;border-collapse:collapse;margin-top:10px;font-size:11px;
+}
+.data-table th{
+  background:#f0fdf4;color:#16a34a;padding:8px 10px;text-align:left;
+  font-weight:600;border-bottom:2px solid #dcfce7;font-size:10px;
+}
+.data-table td{
+  padding:8px 10px;border-bottom:1px solid #f3f4f6;color:#374151;
+}
+.data-table tr:hover td{background:#f0fdf4;}
 
-  /* ===== SCREEN 7: MARCHÉ ===== */
-  .marche-screen { background:#f0fdf4; }
-  .price-hero {
-    background:linear-gradient(135deg,#052e16,#166534);
-    margin:16px 20px;
-    border-radius:20px;
-    padding:24px;
-    color:#fff;
-    text-align:center;
-  }
-  .price-hero .current-label { font-size:12px; opacity:0.7; }
-  .price-hero .current-price {
-    font-size:38px;
-    font-weight:800;
-    margin:6px 0;
-  }
-  .price-hero .current-price span { font-size:16px; font-weight:400; }
-  .price-hero .price-change {
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    background:rgba(34,197,94,0.2);
-    padding:4px 12px;
-    border-radius:8px;
-    font-size:12px;
-    color:#86efac;
-  }
-  .region-prices { padding:0 20px; }
-  .region-item {
-    background:#fff;
-    border-radius:14px;
-    padding:14px 16px;
-    margin-bottom:8px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    box-shadow:0 2px 8px rgba(0,0,0,0.03);
-  }
-  .region-name { font-size:14px; font-weight:600; color:#1a1a1a; }
-  .region-loc { font-size:11px; color:#6b7280; }
-  .region-price { font-size:16px; font-weight:700; color:#16a34a; }
-  .region-trend { font-size:11px; }
-  .region-trend.up { color:#16a34a; }
-  .region-trend.down { color:#dc2626; }
+/* Calculator */
+.calc-display{
+  background:#052e16;border-radius:16px;padding:20px;
+  margin-bottom:14px;color:#86efac;text-align:right;
+}
+.calc-display .calc-label{font-size:10px;opacity:0.6;color:#fff;}
+.calc-display .calc-result{font-size:32px;font-weight:800;}
+.calc-display .calc-unit{font-size:12px;opacity:0.7;color:#fff;}
+.calc-keypad{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  margin-bottom:14px;
+}
+.calc-key{
+  height:48px;border-radius:12px;border:none;
+  font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;
+}
+.calc-key.num{background:#fff;color:#1a1a1a;box-shadow:0 2px 6px rgba(0,0,0,0.06);}
+.calc-key.num:hover{background:#f0fdf4;}
+.calc-key.op{background:#dcfce7;color:#16a34a;}
+.calc-key.op:hover{background:#bbf7d0;}
+.calc-key.eq{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;}
+.calc-key.eq:hover{background:#16a34a;}
+.calc-key.clear{background:#fee2e2;color:#dc2626;}
 
-  /* Profit Calculator */
-  .profit-card {
-    background:linear-gradient(135deg,#fefce8,#fef9c3);
-    margin:16px 20px;
-    border-radius:20px;
-    padding:20px;
-    border:1px solid #fde68a;
-  }
-  .profit-card h3 { font-size:15px; font-weight:700; color:#78350f; margin-bottom:14px; }
-  .profit-result {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-    margin-top:14px;
-  }
-  .profit-item {
-    background:rgba(255,255,255,0.7);
-    border-radius:12px;
-    padding:12px;
-    text-align:center;
-  }
-  .profit-item .p-val { font-size:18px; font-weight:700; }
-  .profit-item .p-val.expense { color:#dc2626; }
-  .profit-item .p-val.income { color:#16a34a; }
-  .profit-item .p-lbl { font-size:10px; color:#6b7280; display:block; margin-top:2px; }
-  .profit-total {
-    grid-column:1/-1;
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    border-radius:14px;
-    padding:16px;
-    text-align:center;
-    color:#fff;
-  }
-  .profit-total .pt-val { font-size:24px; font-weight:800; }
-  .profit-total .pt-lbl { font-size:12px; opacity:0.8; }
+/* Preset buttons */
+.preset-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
+}
+.preset-btn{
+  background:#f0fdf4;border:2px solid #dcfce7;border-radius:12px;
+  padding:12px;text-align:center;cursor:pointer;transition:all 0.3s;
+}
+.preset-btn:hover{border-color:#22c55e;background:#dcfce7;}
+.preset-btn .pv{font-size:18px;font-weight:800;color:#16a34a;}
+.preset-btn .pl{font-size:10px;color:#6b7280;}
 
-  /* ===== SCREEN 8: CONSEILS ===== */
-  .conseils-screen { background:#f0fdf4; }
-  .tip-categories {
-    display:flex;
-    gap:8px;
-    padding:16px 20px;
-    overflow-x:auto;
-  }
-  .tip-cat {
-    padding:8px 16px;
-    border-radius:10px;
-    font-size:12px;
-    font-weight:600;
-    white-space:nowrap;
-    background:#e5e7eb;
-    color:#374151;
-  }
-  .tip-cat.active {
-    background:linear-gradient(135deg,#22c55e,#16a34a);
-    color:#fff;
-  }
-  .tip-list { padding:0 20px 100px; }
-  .tip-card {
-    background:#fff;
-    border-radius:20px;
-    overflow:hidden;
-    margin-bottom:14px;
-    box-shadow:0 2px 12px rgba(0,0,0,0.04);
-  }
-  .tip-image {
-    height:130px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:50px;
-    color:#fff;
-  }
-  .tip-image.bg1 { background:linear-gradient(135deg,#059669,#34d399); }
-  .tip-image.bg2 { background:linear-gradient(135deg,#d97706,#fbbf24); }
-  .tip-image.bg3 { background:linear-gradient(135deg,#2563eb,#60a5fa); }
-  .tip-image.bg4 { background:linear-gradient(135deg,#7c3aed,#a78bfa); }
-  .tip-body { padding:16px; }
-  .tip-body h4 { font-size:15px; font-weight:700; color:#1a1a1a; }
-  .tip-body p { font-size:12px; color:#6b7280; margin-top:4px; line-height:1.5; }
-  .tip-meta {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:10px;
-  }
-  .tip-tag {
-    padding:4px 10px;
-    background:#dcfce7;
-    color:#16a34a;
-    border-radius:6px;
-    font-size:10px;
-    font-weight:600;
-  }
-  .tip-read {
-    font-size:12px;
-    color:#22c55e;
-    font-weight:600;
-  }
+/* Sale Card */
+.sale-region{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid #f3f4f6;
+}
+.sale-region:last-child{border:none;}
+.sr-left .sr-name{font-size:13px;font-weight:600;color:#1a1a1a;}
+.sr-left .sr-loc{font-size:10px;color:#6b7280;}
+.sr-right{text-align:right;}
+.sr-price{font-size:16px;font-weight:700;color:#16a34a;}
+.sr-trend{font-size:10px;}
+.sr-trend.up{color:#16a34a;} .sr-trend.down{color:#dc2626;}
 
-  /* ===== RESPONSIVE ===== */
-  @media(max-width:420px){
-    .phone-frame {
-      width:100%;
-      max-width:375px;
-      height:750px;
-      border-radius:40px;
-      padding:8px;
-    }
-    .phone-screen { border-radius:34px; }
-    .phone-notch { width:130px; height:28px; }
-    .bottom-nav { border-radius:0 0 34px 34px; }
-    .showcase-header h1 { font-size:28px; }
-  }
+/* Profit box */
+.profit-box{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  border-radius:16px;padding:20px;text-align:center;color:#fff;
+  margin-top:12px;
+}
+.profit-box .pb-label{font-size:11px;opacity:0.8;}
+.profit-box .pb-value{font-size:28px;font-weight:800;margin-top:4px;}
+.profit-box .pb-sub{font-size:11px;opacity:0.7;margin-top:4px;}
 
-  /* Feature cards at bottom */
-  .features-section {
-    max-width:900px;
-    margin:0 auto;
-    padding:40px 20px 80px;
-  }
-  .features-section h2 {
-    text-align:center;
-    font-size:28px;
-    font-weight:700;
-    margin-bottom:30px;
-    color:#fff;
-  }
-  .features-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:16px;
-  }
-  .feature-card {
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:24px;
-    backdrop-filter:blur(10px);
-    transition:transform 0.3s;
-  }
-  .feature-card:hover { transform:translateY(-4px); }
-  .feature-card .f-icon {
-    width:48px; height:48px;
-    border-radius:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:22px;
-    margin-bottom:14px;
-  }
-  .feature-card .f-icon.g { background:rgba(34,197,94,0.15); color:#22c55e; }
-  .feature-card .f-icon.o { background:rgba(249,115,22,0.15); color:#f97316; }
-  .feature-card .f-icon.b { background:rgba(59,130,246,0.15); color:#3b82f6; }
-  .feature-card .f-icon.p { background:rgba(168,85,247,0.15); color:#a855f7; }
-  .feature-card .f-icon.r { background:rgba(239,68,68,0.15); color:#ef4444; }
-  .feature-card .f-icon.y { background:rgba(234,179,8,0.15); color:#eab308; }
-  .feature-card h3 { font-size:16px; font-weight:600; margin-bottom:6px; }
-  .feature-card p { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.5; }
+/* Photo gallery */
+.photo-row{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 0;
+}
+.photo-item{
+  flex-shrink:0;width:120px;height:90px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;color:#fff;
+}
+.ph1{background:linear-gradient(135deg,#059669,#34d399);}
+.ph2{background:linear-gradient(135deg,#d97706,#fbbf24);}
+.ph3{background:linear-gradient(135deg,#dc2626,#f87171);}
+.ph4{background:linear-gradient(135deg,#2563eb,#60a5fa);}
 
-  .scroll-content { padding-bottom: 90px; }
+/* Alerts */
+.alert-box{
+  border-radius:14px;padding:14px;margin-bottom:12px;
+  display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6;
+}
+.alert-box.warning{background:#fef3c7;border:1px solid #fde68a;color:#92400e;}
+.alert-box.success{background:#dcfce7;border:1px solid #bbf7d0;color:#166534;}
+.alert-box.danger{background:#fee2e2;border:1px solid #fecaca;color:#991b1b;}
+.alert-box i{font-size:18px;flex-shrink:0;margin-top:2px;}
+
+/* Responsive */
+@media(max-width:420px){
+  .phone{width:100%;max-width:375px;height:92vh;border-radius:30px;padding:6px;}
+  .screen{border-radius:26px;}
+  .notch{width:120px;height:24px;border-radius:0 0 14px 14px;}
+  .bottom-nav{border-radius:0 0 26px 26px;height:74px;}
+}
 </style>
 </head>
 <body>
 
-<!-- ===== SHOWCASE HEADER ===== -->
-<div class="showcase-header">
-  <div class="app-logo-main">🐔</div>
-  <h1>AkohoChair</h1>
-  <p>Application Mobile — Élevage Poulet de Chair à Madagascar</p>
-  <div class="badge-row">
-    <span class="badge-item"><i class="fas fa-mobile-alt"></i> Mobile App</span>
-    <span class="badge-item"><i class="fas fa-flag"></i> 100% Madagascar</span>
-    <span class="badge-item"><i class="fas fa-language"></i> Français / Malagasy</span>
-    <span class="badge-item"><i class="fas fa-wifi"></i> Mode Hors-ligne</span>
-  </div>
+<div class="app-title-bar">
+  <h1>🐔 Akoho-Chair</h1>
+  <p>Prototype App Mobile — Élevage Poulet de Chair Madagascar</p>
 </div>
 
-<!-- ===== NAVIGATION TABS ===== -->
-<div class="screen-nav">
-  <button class="nav-btn active" onclick="showScreen('splash')">Splash</button>
-  <button class="nav-btn" onclick="showScreen('login')">Connexion</button>
-  <button class="nav-btn" onclick="showScreen('dashboard')">Dashboard</button>
-  <button class="nav-btn" onclick="showScreen('elevage')">Élevages</button>
-  <button class="nav-btn" onclick="showScreen('alim')">Alimentation</button>
-  <button class="nav-btn" onclick="showScreen('sante')">Santé</button>
-  <button class="nav-btn" onclick="showScreen('marche')">Marché</button>
-  <button class="nav-btn" onclick="showScreen('conseils')">Conseils</button>
-</div>
+<div class="phone">
+  <div class="screen">
+    <div class="notch"></div>
 
-<!-- ===== PHONE MOCKUP ===== -->
-<div class="phone-display">
-  <div class="phone-frame">
-    <div class="phone-screen">
-      <div class="phone-notch"><div class="notch-cam"></div></div>
+    <!-- ==================== PAGE: SPLASH ==================== -->
+    <div class="page active" id="splash" onclick="goTo('login')">
+      <div class="status-bar">
+        <span class="time">14:30</span>
+        <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
+      </div>
+      <div class="splash-glow"></div>
+      <div class="splash-logo-box">
+        <div class="chicken">🐔</div>
+        <div class="chair-text">CHAIR</div>
+      </div>
+      <h1>Akoho-<span>Chair</span></h1>
+      <p class="tagline-fr">Élevage Poulet de Chair à Madagascar</p>
+      <p class="tagline-mg">🇲🇬 Votre assistant élevage intelligent</p>
+      <div class="splash-loader"><div class="bar"></div></div>
+      <div class="splash-tap">Appuyez pour continuer →</div>
+      <div class="splash-creator">
+        <div class="creator-logo">AR</div>
+        <div class="creator-name">Développé par<br><strong>AndyR</strong></div>
+      </div>
+    </div>
 
-      <!-- SCREEN 1: SPLASH -->
-      <div class="screen-page splash-screen active" id="screen-splash">
-        <div class="status-bar">
+    <!-- ==================== PAGE: LOGIN ==================== -->
+    <div class="page" id="login">
+      <div class="status-bar" style="color:#fff;">
+        <span class="time">14:30</span>
+        <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
+      </div>
+      <div class="login-top">
+        <div class="login-app-icon">
+          <span class="ch">🐔</span>
+        </div>
+        <h2>Tongasoa! Bienvenue!</h2>
+        <p>Connectez-vous pour commencer</p>
+      </div>
+      <div class="login-form-card">
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('fr',this)">FR</button>
+          <button class="lang-btn" onclick="setLang('mg',this)">MG</button>
+        </div>
+        <div class="input-group">
+          <label id="lbl-name">👤 Votre nom complet</label>
+          <div class="input-field">
+            <i class="fas fa-user"></i>
+            <input type="text" id="inp-name" placeholder="Ex: Rakoto Andry">
+          </div>
+        </div>
+        <div class="input-group">
+          <label id="lbl-phone">📱 Numéro de téléphone</label>
+          <div class="input-field">
+            <i class="fas fa-phone"></i>
+            <span class="phone-prefix">+261</span>
+            <input type="tel" id="inp-phone" placeholder="34 00 000 00">
+          </div>
+        </div>
+        <div class="input-group">
+          <label id="lbl-region">📍 Votre région</label>
+          <div class="input-field">
+            <i class="fas fa-map-marker-alt"></i>
+            <input type="text" id="inp-region" placeholder="Ex: Antananarivo">
+          </div>
+        </div>
+        <button class="login-btn" onclick="doLogin()">
+          <i class="fas fa-sign-in-alt"></i>
+          <span id="btn-login-text">Hiditra — Se connecter</span>
+        </button>
+        <div class="login-footer">
+          <p style="margin-top:14px;">Pas encore inscrit ? <a href="#" id="lnk-register">Créer un compte</a></p>
+        </div>
+      </div>
+      <div class="login-creator">
+        <div class="cr-logo">AR</div>
+        <span>par <strong>AndyR</strong> • v1.0</span>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE: DASHBOARD ==================== -->
+    <div class="page" id="dashboard">
+      <div class="dash-head">
+        <div class="status-bar" style="color:#fff;">
           <span class="time">14:30</span>
           <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
         </div>
-        <div class="splash-logo">🐔</div>
-        <h1>AkohoChair</h1>
-        <p class="tagline">Votre assistant élevage intelligent</p>
-        <div class="splash-loader"></div>
-        <div class="splash-footer">Made with ❤️ à Madagascar</div>
-      </div>
-
-      <!-- SCREEN 2: LOGIN -->
-      <div class="screen-page login-screen" id="screen-login">
-        <div class="login-header">
-          <div class="status-bar" style="color:#fff;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
+        <div class="dash-user-row">
+          <div style="display:flex;align-items:center;">
+            <div class="dash-avatar" id="dash-initials">RA</div>
+            <div class="dash-user-info">
+              <div class="greet" id="dash-greet">Manao ahoana 👋</div>
+              <div class="uname" id="dash-uname">Rakoto Andry</div>
+            </div>
           </div>
-          <div class="icon-circle">🐔</div>
-          <h2>Tongasoa!</h2>
-          <p>Connectez-vous pour continuer</p>
+          <div class="dash-notif"><i class="fas fa-bell"></i><div class="dot"></div></div>
         </div>
-        <div class="login-body">
-          <div class="form-group">
-            <label>Numéro de téléphone</label>
-            <div class="form-input"><i class="fas fa-phone"></i> +261 34 00 000 00</div>
+        <div class="dash-summary">
+          <div class="dash-summary-title">📊 Résumé élevage en cours</div>
+          <div class="dash-stats-row">
+            <div class="ds-item"><span class="ds-val g">250</span><span class="ds-lbl">Poulets</span></div>
+            <div class="ds-item"><span class="ds-val y">J35</span><span class="ds-lbl">Jour</span></div>
+            <div class="ds-item"><span class="ds-val r">1.8%</span><span class="ds-lbl">Mortalité</span></div>
           </div>
-          <div class="form-group">
-            <label>Mot de passe</label>
-            <div class="form-input"><i class="fas fa-lock"></i> ••••••••</div>
-          </div>
-          <div class="btn-primary"><i class="fas fa-sign-in-alt"></i> Hiditra — Se connecter</div>
-          <div class="divider">ou</div>
-          <div class="btn-secondary"><i class="fas fa-user-plus"></i> Créer un compte</div>
-          <p style="text-align:center;font-size:11px;color:#6b7280;margin-top:16px;">
-            <i class="fas fa-globe"></i> Malagasy | Français
-          </p>
         </div>
       </div>
 
-      <!-- SCREEN 3: DASHBOARD -->
-      <div class="screen-page dashboard-screen" id="screen-dashboard">
-        <div class="dash-header">
-          <div class="status-bar" style="color:#fff;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
-          </div>
-          <div class="dash-top-row">
-            <div class="user-info">
-              <div class="user-avatar">RA</div>
-              <div>
-                <div class="greeting">Manao ahoana 👋</div>
-                <div class="name">Rakoto Andry</div>
-              </div>
-            </div>
-            <div class="notif-bell">
-              <i class="fas fa-bell"></i>
-              <div class="notif-dot"></div>
-            </div>
-          </div>
-          <div class="summary-card">
-            <h3><i class="fas fa-chart-line"></i> Résumé du lot actif</h3>
-            <div class="summary-stats">
-              <div class="stat-item">
-                <span class="number green">1,250</span>
-                <span class="label">Poulets</span>
-              </div>
-              <div class="stat-item">
-                <span class="number yellow">J38</span>
-                <span class="label">Jour</span>
-              </div>
-              <div class="stat-item">
-                <span class="number red">2.1%</span>
-                <span class="label">Mortalité</span>
-              </div>
-            </div>
-            <div class="progress-section">
-              <div class="progress-row">
-                <span>Poids moyen: 1.85 kg</span>
-                <span>Objectif: 2.5 kg</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width:74%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="dash-lang">
+        <button class="dl-btn active" onclick="switchDashLang('fr',this)">🇫🇷 Français</button>
+        <button class="dl-btn" onclick="switchDashLang('mg',this)">🇲🇬 Malagasy</button>
+      </div>
 
-        <div class="alert-banner">
-          <i class="fas fa-exclamation-triangle"></i>
-          <div class="alert-text">
-            <strong>⚠️ Vaccination demain!</strong>
-            Newcastle 3ème dose — Jour 39
+      <div class="menu-section">
+        <div class="menu-section-title" id="menu-title">📋 Menu principal</div>
+        <div class="menu-grid">
+          <div class="menu-card" onclick="goTo('maison')">
+            <div class="mc-icon c1">🏡</div>
+            <div class="mc-title" data-fr="Création Maison" data-mg="Fanamboarana Trano">Création Maison</div>
+            <div class="mc-sub" data-fr="Par 50 poussins" data-mg="Isaky ny 50 zanak'akoho">Par 50 poussins</div>
           </div>
-        </div>
-
-        <div class="quick-actions">
-          <div class="section-title">Menu rapide</div>
-          <div class="action-grid">
-            <div class="action-card">
-              <div class="action-icon green"><i class="fas fa-feather-alt"></i></div>
-              <div class="title">Mes Élevages</div>
-              <div class="sub">2 lots actifs</div>
-            </div>
-            <div class="action-card">
-              <div class="action-icon orange"><i class="fas fa-wheat-awn"></i></div>
-              <div class="title">Alimentation</div>
-              <div class="sub">Calcul & Stock</div>
-            </div>
-            <div class="action-card">
-              <div class="action-icon blue"><i class="fas fa-heartbeat"></i></div>
-              <div class="title">Santé</div>
-              <div class="sub">Vaccins & Soins</div>
-            </div>
-            <div class="action-card">
-              <div class="action-icon purple"><i class="fas fa-store"></i></div>
-              <div class="title">Marché</div>
-              <div class="sub">Prix & Bénéfices</div>
-            </div>
-            <div class="action-card">
-              <div class="action-icon yellow"><i class="fas fa-lightbulb"></i></div>
-              <div class="title">Conseils</div>
-              <div class="sub">Guides pratiques</div>
-            </div>
-            <div class="action-card">
-              <div class="action-icon red"><i class="fas fa-temperature-high"></i></div>
-              <div class="title">Météo</div>
-              <div class="sub">Tana: 28°C</div>
-            </div>
+          <div class="menu-card" onclick="goTo('technique')">
+            <div class="mc-icon c2">📘</div>
+            <div class="mc-title" data-fr="Technique Élevage" data-mg="Teknika Fiompiana">Technique Élevage</div>
+            <div class="mc-sub" data-fr="Guide complet" data-mg="Torolàlana feno">Guide complet</div>
           </div>
-        </div>
-
-        <div style="height:90px;"></div>
-
-        <div class="bottom-nav">
-          <div class="nav-item active"><i class="fas fa-home"></i><span>Accueil</span></div>
-          <div class="nav-item"><i class="fas fa-feather-alt"></i><span>Élevages</span></div>
-          <div class="nav-item center-btn"><i class="fas fa-plus"></i><span></span></div>
-          <div class="nav-item"><i class="fas fa-chart-bar"></i><span>Stats</span></div>
-          <div class="nav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+          <div class="menu-card" onclick="goTo('soin')">
+            <div class="mc-icon c3">💉</div>
+            <div class="mc-title" data-fr="Soin & Santé" data-mg="Fitsaboana">Soin & Santé</div>
+            <div class="mc-sub" data-fr="Vaccins & maladies" data-mg="Vakisiny & aretina">Vaccins & maladies</div>
+            <div class="mc-badge">URGENT</div>
+          </div>
+          <div class="menu-card" onclick="goTo('alimentation')">
+            <div class="mc-icon c4">🌾</div>
+            <div class="mc-title" data-fr="Alimentation" data-mg="Sakafo">Alimentation</div>
+            <div class="mc-sub" data-fr="Formules & doses" data-mg="Fomba & fatran-tsakafo">Formules & doses</div>
+          </div>
+          <div class="menu-card" onclick="goTo('vente')">
+            <div class="mc-icon c5">💰</div>
+            <div class="mc-title" data-fr="Vente & Marché" data-mg="Fivarotana">Vente & Marché</div>
+            <div class="mc-sub" data-fr="Prix & bénéfices" data-mg="Vidiny & tombom-barotra">Prix & bénéfices</div>
+          </div>
+          <div class="menu-card" onclick="goTo('calculatrice')">
+            <div class="mc-icon c6">🧮</div>
+            <div class="mc-title" data-fr="Calculatrice" data-mg="Kajy">Calculatrice</div>
+            <div class="mc-sub" data-fr="Coûts & profits" data-mg="Fandaniana & tombony">Coûts & profits</div>
+          </div>
         </div>
       </div>
 
-      <!-- SCREEN 4: ÉLEVAGES -->
-      <div class="screen-page elevage-screen" id="screen-elevage">
-        <div class="page-header">
-          <div class="status-bar" style="color:#1a1a1a;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
-          </div>
-          <div class="top">
-            <div>
-              <h2>🐔 Mes Élevages</h2>
-              <p>3 lots enregistrés</p>
-            </div>
-            <div class="add-btn"><i class="fas fa-plus"></i></div>
-          </div>
-        </div>
-        <div class="elevage-list scroll-content">
-          <!-- Lot 1 -->
-          <div class="lot-card">
-            <div class="lot-top">
-              <div>
-                <div class="lot-title">Lot #001 — Cobb 500</div>
-                <div class="lot-sub">Démarré le 25 Sept 2024</div>
-              </div>
-              <span class="lot-badge active">● En cours</span>
-            </div>
-            <div class="lot-stats">
-              <div class="lot-stat"><span class="val">1,250</span><span class="lbl">Poulets</span></div>
-              <div class="lot-stat"><span class="val">J38</span><span class="lbl">Jour</span></div>
-              <div class="lot-stat"><span class="val">1.85kg</span><span class="lbl">Poids moy.</span></div>
-            </div>
-            <div class="lot-progress">
-              <div class="bar"><div class="fill" style="width:90%"></div></div>
-              <span>90%</span>
-            </div>
-          </div>
+      <div style="height:100px;"></div>
 
-          <!-- Lot 2 -->
-          <div class="lot-card">
-            <div class="lot-top">
-              <div>
-                <div class="lot-title">Lot #002 — Sasso</div>
-                <div class="lot-sub">Démarré le 10 Oct 2024</div>
-              </div>
-              <span class="lot-badge active">● En cours</span>
-            </div>
-            <div class="lot-stats">
-              <div class="lot-stat"><span class="val">800</span><span class="lbl">Poulets</span></div>
-              <div class="lot-stat"><span class="val">J23</span><span class="lbl">Jour</span></div>
-              <div class="lot-stat"><span class="val">0.95kg</span><span class="lbl">Poids moy.</span></div>
-            </div>
-            <div class="lot-progress">
-              <div class="bar"><div class="fill" style="width:55%"></div></div>
-              <span>55%</span>
-            </div>
-          </div>
-
-          <!-- Lot 3 -->
-          <div class="lot-card" style="opacity:0.7;">
-            <div class="lot-top">
-              <div>
-                <div class="lot-title">Lot #000 — Hubbard</div>
-                <div class="lot-sub">Terminé le 20 Août 2024</div>
-              </div>
-              <span class="lot-badge done">✓ Terminé</span>
-            </div>
-            <div class="lot-stats">
-              <div class="lot-stat"><span class="val">1,000</span><span class="lbl">Vendus</span></div>
-              <div class="lot-stat"><span class="val">J45</span><span class="lbl">Durée</span></div>
-              <div class="lot-stat"><span class="val">2.4kg</span><span class="lbl">Poids moy.</span></div>
-            </div>
-            <div class="lot-progress">
-              <div class="bar"><div class="fill" style="width:100%"></div></div>
-              <span>100%</span>
-            </div>
-          </div>
+      <div class="bottom-nav">
+        <div class="bnav-item active"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item" onclick="goTo('technique')"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center">
+          <div class="bnav-center-btn" onclick="goTo('calculatrice')"><i class="fas fa-calculator"></i></div>
         </div>
-
-        <div class="bottom-nav">
-          <div class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></div>
-          <div class="nav-item active"><i class="fas fa-feather-alt"></i><span>Élevages</span></div>
-          <div class="nav-item center-btn"><i class="fas fa-plus"></i></div>
-          <div class="nav-item"><i class="fas fa-chart-bar"></i><span>Stats</span></div>
-          <div class="nav-item"><i class="fas fa-user"></i><span>Profil</span></div>
-        </div>
+        <div class="bnav-item" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
       </div>
-
-      <!-- SCREEN 5: ALIMENTATION -->
-      <div class="screen-page alim-screen" id="screen-alim">
-        <div class="page-header">
-          <div class="status-bar" style="color:#1a1a1a;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
-          </div>
-          <h2>🌾 Alimentation</h2>
-          <p>Calcul automatique & programme</p>
-        </div>
-        <div class="scroll-content">
-          <div class="calc-card">
-            <h3><i class="fas fa-calculator"></i> Besoin journalier — Lot #001</h3>
-            <div class="calc-row">
-              <div class="calc-input">
-                <div class="value">1,250</div>
-                <div class="unit">poulets</div>
-              </div>
-              <div class="calc-input">
-                <div class="value">J38</div>
-                <div class="unit">jour</div>
-              </div>
-              <div class="calc-input">
-                <div class="value" style="color:#ea580c;">187</div>
-                <div class="unit">kg/jour</div>
-              </div>
-            </div>
-          </div>
-
-          <div style="padding:0 20px 10px;">
-            <div class="section-title">Programme alimentaire</div>
-          </div>
-
-          <div class="feed-schedule">
-            <div class="feed-item">
-              <div class="feed-phase s1">J1<br>J10</div>
-              <div class="feed-info">
-                <div class="feed-name">Démarrage (Starter)</div>
-                <div class="feed-detail">Protéine 22% • Maïs + Soja + CMV</div>
-              </div>
-              <div class="feed-qty">
-                <div class="qty">25g</div>
-                <div class="qlbl">/tête/j</div>
-              </div>
-            </div>
-            <div class="feed-item">
-              <div class="feed-phase s2">J11<br>J25</div>
-              <div class="feed-info">
-                <div class="feed-name">Croissance (Grower)</div>
-                <div class="feed-detail">Protéine 20% • Maïs + Concentré 35%</div>
-              </div>
-              <div class="feed-qty">
-                <div class="qty">95g</div>
-                <div class="qlbl">/tête/j</div>
-              </div>
-            </div>
-            <div class="feed-item" style="border:2px solid #22c55e;">
-              <div class="feed-phase s3">J26<br>J42</div>
-              <div class="feed-info">
-                <div class="feed-name">Finition (Finisher) ✅</div>
-                <div class="feed-detail">Protéine 18% • Maïs + Son riz + Soja</div>
-              </div>
-              <div class="feed-qty">
-                <div class="qty">150g</div>
-                <div class="qlbl">/tête/j</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-card" style="margin-top:8px;">
-            <h3><i class="fas fa-boxes-stacked"></i> Stock restant</h3>
-            <div class="calc-row">
-              <div class="calc-input">
-                <div class="value">520</div>
-                <div class="unit">kg maïs</div>
-              </div>
-              <div class="calc-input">
-                <div class="value" style="color:#dc2626;">85</div>
-                <div class="unit">kg soja ⚠️</div>
-              </div>
-              <div class="calc-input">
-                <div class="value">200</div>
-                <div class="unit">kg son riz</div>
-              </div>
-            </div>
-            <div style="background:#fef3c7;padding:10px 14px;border-radius:12px;margin-top:10px;font-size:12px;color:#92400e;">
-              ⚠️ Stock soja insuffisant — Commander avant 3 jours
-            </div>
-          </div>
-        </div>
-
-        <div class="bottom-nav">
-          <div class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></div>
-          <div class="nav-item"><i class="fas fa-feather-alt"></i><span>Élevages</span></div>
-          <div class="nav-item center-btn"><i class="fas fa-plus"></i></div>
-          <div class="nav-item"><i class="fas fa-chart-bar"></i><span>Stats</span></div>
-          <div class="nav-item"><i class="fas fa-user"></i><span>Profil</span></div>
-        </div>
-      </div>
-
-      <!-- SCREEN 6: SANTÉ -->
-      <div class="screen-page sante-screen" id="screen-sante">
-        <div class="page-header">
-          <div class="status-bar" style="color:#1a1a1a;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
-          </div>
-          <h2>💉 Santé & Vaccins</h2>
-          <p>Calendrier vaccinal — Lot #001</p>
-        </div>
-        <div class="scroll-content">
-          <div class="vacc-timeline" style="margin-top:16px;">
-            <!-- J1 -->
-            <div class="vacc-item">
-              <div class="vacc-line"><div class="vacc-dot done"></div><div class="vacc-connector"></div></div>
-              <div class="vacc-content done-card">
-                <div class="vacc-day">JOUR 1</div>
-                <div class="vacc-name">Newcastle (HB1) + Vitamines</div>
-                <div class="vacc-desc">Gouttes oculaires — Eau de boisson vitaminée</div>
-                <span class="vacc-status-badge ok">✓ Fait</span>
-              </div>
-            </div>
-            <!-- J7 -->
-            <div class="vacc-item">
-              <div class="vacc-line"><div class="vacc-dot done"></div><div class="vacc-connector"></div></div>
-              <div class="vacc-content done-card">
-                <div class="vacc-day">JOUR 7</div>
-                <div class="vacc-name">Gumboro (IBD) — 1ère dose</div>
-                <div class="vacc-desc">Eau de boisson — Couper l'eau 2h avant</div>
-                <span class="vacc-status-badge ok">✓ Fait</span>
-              </div>
-            </div>
-            <!-- J14 -->
-            <div class="vacc-item">
-              <div class="vacc-line"><div class="vacc-dot done"></div><div class="vacc-connector"></div></div>
-              <div class="vacc-content done-card">
-                <div class="vacc-day">JOUR 14</div>
-                <div class="vacc-name">Gumboro — 2ème dose</div>
-                <div class="vacc-desc">Rappel dans l'eau de boisson</div>
-                <span class="vacc-status-badge ok">✓ Fait</span>
-              </div>
-            </div>
-            <!-- J21 -->
-            <div class="vacc-item">
-              <div class="vacc-line"><div class="vacc-dot done"></div><div class="vacc-connector"></div></div>
-              <div class="vacc-content done-card">
-                <div class="vacc-day">JOUR 21</div>
-                <div class="vacc-name">Newcastle — Rappel (LaSota)</div>
-                <div class="vacc-desc">Eau de boisson — Matin tôt</div>
-                <span class="vacc-status-badge ok">✓ Fait</span>
-              </div>
-            </div>
-            <!-- J35 (pending) -->
-            <div class="vacc-item">
-              <div class="vacc-line"><div class="vacc-dot pending"></div><div class="vacc-connector"></div></div>
-              <div class="vacc-content pending-card">
-                <div class="vacc-day">⏰ JOUR 39 — DEMAIN!</div>
-                <div class="vacc-name">Newcastle — 3ème rappel</div>
-                <div class="vacc-desc">Préparer vaccin LaSota — Eau de boisson</div>
-                <span class="vacc-status-badge warn">⏳ À faire</span>
-              </div>
-            </div>
-            <!-- Anti-coccidien -->
-            <div class="vacc-item">
-              <div class="vacc-line"><div class="vacc-dot future"></div><div class="vacc-connector" style="background:transparent;"></div></div>
-              <div class="vacc-content future-card">
-                <div class="vacc-day">PRÉVENTIF</div>
-                <div class="vacc-name">Anti-coccidien</div>
-                <div class="vacc-desc">Tous les 15 jours dans l'eau de boisson</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Emergency section -->
-          <div style="padding:0 20px;">
-            <div class="calc-card" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);border:1px solid #fca5a5;">
-              <h3 style="color:#dc2626;"><i class="fas fa-phone-alt" style="color:#dc2626;"></i> Urgence Vétérinaire</h3>
-              <div class="feed-item" style="box-shadow:none;padding:10px 0;">
-                <div class="action-icon red" style="width:40px;height:40px;font-size:16px;border-radius:10px;"><i class="fas fa-user-md"></i></div>
-                <div class="feed-info">
-                  <div class="feed-name" style="font-size:13px;">Dr. Rabe — Vétérinaire</div>
-                  <div class="feed-detail">Antananarivo • +261 34 00 000</div>
-                </div>
-              </div>
-              <div class="feed-item" style="box-shadow:none;padding:10px 0;">
-                <div class="action-icon orange" style="width:40px;height:40px;font-size:16px;border-radius:10px;"><i class="fas fa-store"></i></div>
-                <div class="feed-info">
-                  <div class="feed-name" style="font-size:13px;">Vetagro Pharma</div>
-                  <div class="feed-detail">Analakely • +261 32 00 000</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bottom-nav">
-          <div class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></div>
-          <div class="nav-item"><i class="fas fa-feather-alt"></i><span>Élevages</span></div>
-          <div class="nav-item center-btn"><i class="fas fa-plus"></i></div>
-          <div class="nav-item"><i class="fas fa-chart-bar"></i><span>Stats</span></div>
-          <div class="nav-item"><i class="fas fa-user"></i><span>Profil</span></div>
-        </div>
-      </div>
-
-      <!-- SCREEN 7: MARCHÉ -->
-      <div class="screen-page marche-screen" id="screen-marche">
-        <div class="page-header">
-          <div class="status-bar" style="color:#1a1a1a;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
-          </div>
-          <h2>📊 Marché & Prix</h2>
-          <p>Cours du poulet de chair — Novembre 2024</p>
-        </div>
-        <div class="scroll-content">
-          <div class="price-hero">
-            <div class="current-label">Prix moyen national</div>
-            <div class="current-price">9 200 <span>Ar/kg</span></div>
-            <div class="price-change"><i class="fas fa-arrow-up"></i> +400 Ar cette semaine</div>
-          </div>
-
-          <div style="padding:0 20px 10px;">
-            <div class="section-title">Prix par région</div>
-          </div>
-
-          <div class="region-prices">
-            <div class="region-item">
-              <div><div class="region-name">🏙️ Antananarivo</div><div class="region-loc">Anosibe / Analakely</div></div>
-              <div style="text-align:right;"><div class="region-price">9 500 Ar</div><div class="region-trend up">▲ +200</div></div>
-            </div>
-            <div class="region-item">
-              <div><div class="region-name">🌊 Toamasina</div><div class="region-loc">Bazar Be</div></div>
-              <div style="text-align:right;"><div class="region-price">8 800 Ar</div><div class="region-trend up">▲ +100</div></div>
-            </div>
-            <div class="region-item">
-              <div><div class="region-name">☀️ Mahajanga</div><div class="region-loc">Mahabibo</div></div>
-              <div style="text-align:right;"><div class="region-price">9 200 Ar</div><div class="region-trend down">▼ -150</div></div>
-            </div>
-            <div class="region-item">
-              <div><div class="region-name">🏝️ Antsirabe</div><div class="region-loc">Asabotsy Market</div></div>
-              <div style="text-align:right;"><div class="region-price">8 500 Ar</div><div class="region-trend up">▲ +300</div></div>
-            </div>
-          </div>
-
-          <div class="profit-card">
-            <h3>💰 Simulateur de bénéfice — Lot #001</h3>
-            <div class="profit-result">
-              <div class="profit-item">
-                <div class="p-val expense">5.2M Ar</div>
-                <div class="p-lbl">Dépenses totales</div>
-              </div>
-              <div class="profit-item">
-                <div class="p-val income">10.9M Ar</div>
-                <div class="p-lbl">Revenu estimé</div>
-              </div>
-              <div class="profit-total">
-                <div class="pt-lbl">Bénéfice net estimé</div>
-                <div class="pt-val">+ 5 700 000 Ar</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bottom-nav">
-          <div class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></div>
-          <div class="nav-item"><i class="fas fa-feather-alt"></i><span>Élevages</span></div>
-          <div class="nav-item center-btn"><i class="fas fa-plus"></i></div>
-          <div class="nav-item active"><i class="fas fa-chart-bar"></i><span>Stats</span></div>
-          <div class="nav-item"><i class="fas fa-user"></i><span>Profil</span></div>
-        </div>
-      </div>
-
-      <!-- SCREEN 8: CONSEILS -->
-      <div class="screen-page conseils-screen" id="screen-conseils">
-        <div class="page-header">
-          <div class="status-bar" style="color:#1a1a1a;">
-            <span class="time">14:30</span>
-            <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
-          </div>
-          <h2>💡 Conseils & Guides</h2>
-          <p>Fiofanana ho an'ny tantsaha</p>
-        </div>
-        <div class="tip-categories">
-          <div class="tip-cat active">Tous</div>
-          <div class="tip-cat">Bâtiment</div>
-          <div class="tip-cat">Nutrition</div>
-          <div class="tip-cat">Santé</div>
-          <div class="tip-cat">Vente</div>
-        </div>
-        <div class="tip-list">
-          <div class="tip-card">
-            <div class="tip-image bg1">🏠</div>
-            <div class="tip-body">
-              <h4>Construire un poulailler à faible coût</h4>
-              <p>Utilisez du bambou, des feuilles de ravinala et de la tôle pour un bâtiment ventilé et économique.</p>
-              <div class="tip-meta">
-                <span class="tip-tag">Bâtiment</span>
-                <span class="tip-read">Lire →</span>
-              </div>
-            </div>
-          </div>
-          <div class="tip-card">
-            <div class="tip-image bg2">🌡️</div>
-            <div class="tip-body">
-              <h4>Gérer la chaleur en saison chaude</h4>
-              <p>Techniques de ventilation, brumisation et gestion de l'eau quand il fait plus de 32°C.</p>
-              <div class="tip-meta">
-                <span class="tip-tag">Santé</span>
-                <span class="tip-read">Lire →</span>
-              </div>
-            </div>
-          </div>
-          <div class="tip-card">
-            <div class="tip-image bg3">🌽</div>
-            <div class="tip-body">
-              <h4>Fabrication de provendes maison</h4>
-              <p>Formule locale: maïs 60% + tourteau soja 25% + son de riz 10% + CMV 5%. Recette détaillée.</p>
-              <div class="tip-meta">
-                <span class="tip-tag">Nutrition</span>
-                <span class="tip-read">Lire →</span>
-              </div>
-            </div>
-          </div>
-          <div class="tip-card">
-            <div class="tip-image bg4">🤝</div>
-            <div class="tip-body">
-              <h4>Vendre aux supermarchés et hôtels</h4>
-              <p>Comment contacter Shoprite, Score, Leader Price et les hôtels pour des contrats réguliers.</p>
-              <div class="tip-meta">
-                <span class="tip-tag">Vente</span>
-                <span class="tip-read">Lire →</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="bottom-nav">
-          <div class="nav-item"><i class="fas fa-home"></i><span>Accueil</span></div>
-          <div class="nav-item"><i class="fas fa-feather-alt"></i><span>Élevages</span></div>
-          <div class="nav-item center-btn"><i class="fas fa-plus"></i></div>
-          <div class="nav-item"><i class="fas fa-chart-bar"></i><span>Stats</span></div>
-          <div class="nav-item"><i class="fas fa-user"></i><span>Profil</span></div>
-        </div>
-      </div>
-
-    </div><!-- phone-screen -->
-  </div><!-- phone-frame -->
-</div>
-
-<!-- ===== FEATURES SECTION ===== -->
-<div class="features-section">
-  <h2>✨ Fonctionnalités clés</h2>
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="f-icon g"><i class="fas fa-feather-alt"></i></div>
-      <h3>Gestion des lots</h3>
-      <p>Suivi complet de chaque lot: nombre, poids, mortalité, progression jour par jour.</p>
     </div>
-    <div class="feature-card">
-      <div class="f-icon o"><i class="fas fa-calculator"></i></div>
-      <h3>Calcul alimentation</h3>
-      <p>Calculateur automatique des besoins en provende selon l'âge et le nombre de poulets.</p>
+
+    <!-- ==================== PAGE: CRÉATION MAISON ==================== -->
+    <div class="page" id="maison">
+      <div class="subpage-head">
+        <div class="status-bar" style="color:#fff;">
+          <span class="time">14:30</span>
+          <span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
+        </div>
+        <div class="back-btn" onclick="goTo('dashboard')"><i class="fas fa-arrow-left"></i></div>
+        <h2>Création Maison</h2>
+        <span class="head-icon">🏡</span>
+      </div>
+      <div class="sub-content">
+        <div class="video-card">
+          <div class="video-thumb vt1">
+            <div class="wb-badge">📽️ Whiteboard</div>
+            <div class="play-circle"><i class="fas fa-play"></i></div>
+            <div class="video-label">🏡 Construire un poulailler</div>
+            <div class="video-duration">4:32</div>
+          </div>
+          <div class="video-info">
+            <h4>Comment construire un poulailler ?</h4>
+            <p>Vidéo explicative style whiteboard — Matériaux locaux disponibles à Madagascar</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-ruler-combined"></i> Dimensions par lot de 50</h3>
+          <table class="data-table">
+            <thead><tr><th>Nb Poussins</th><th>Surface m²</th><th>Long × Larg</th></tr></thead>
+            <tbody>
+              <tr><td>50</td><td>5 m²</td><td>2.5m × 2m</td></tr>
+              <tr><td>100</td><td>10 m²</td><td>5m × 2m</td></tr>
+              <tr><td>250</td><td>25 m²</td><td>5m × 5m</td></tr>
+              <tr><td>500</td><td>50 m²</td><td>10m × 5m</td></tr>
+              <tr><td>1000</td><td>100 m²</td><td>10m × 10m</td></tr>
+            </tbody>
+          </table>
+          <p class="mg">🇲🇬 Tokony 10 akoho isaky ny metatra tora-droa (m²). Ny trano dia tokony ho avo 2.5m fara fahakeliny.</p>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-hammer"></i> Matériaux nécessaires (pour 50)</h3>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Bambou / Bois local:</strong> Structure et charpente — environ 50 000 Ar</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Tôle galvanisée:</strong> 4 feuilles pour toiture — 120 000 Ar</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Grillage:</strong> 5m pour ventilation — 30 000 Ar</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>Balle de riz:</strong> Litière au sol — 10 000 Ar</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-text"><strong>Abreuvoirs & Mangeoires:</strong> 2 de chaque — 40 000 Ar</div>
+            </div>
+          </div>
+          <div class="profit-box" style="margin-top:14px;">
+            <div class="pb-label">💸 Coût total estimé (50 poussins)</div>
+            <div class="pb-value">250 000 Ar</div>
+            <div class="pb-sub">Soit 5 000 Ar par poussin logé</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-wind"></i> Ventilation & Orientation</h3>
+          <p>• Orientation <strong>Est-Ouest</strong> pour éviter le soleil direct<br>
+          • Ouvertures grillagées sur les 2 côtés longs<br>
+          • Hauteur sous toit : minimum <strong>2.5m</strong><br>
+          • Débord de toit : <strong>80cm</strong> contre la pluie</p>
+          <p class="mg">🇲🇬 Ataovy miankandrefana ny halavana mba tsy hidiran'ny masoandro mivantana. Ny rivotra tsara dia zava-dehibe ho an'ny fahasalaman'ny akoho.</p>
+        </div>
+
+        <div class="photo-row">
+          <div class="photo-item ph1">🏗️</div>
+          <div class="photo-item ph2">🏡</div>
+          <div class="photo-item ph3">📐</div>
+          <div class="photo-item ph4">🪵</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item" onclick="goTo('dashboard')"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item active"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center"><div class="bnav-center-btn" onclick="goTo('calculatrice')"><i class="fas fa-calculator"></i></div></div>
+        <div class="bnav-item" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+      </div>
     </div>
-    <div class="feature-card">
-      <div class="f-icon b"><i class="fas fa-syringe"></i></div>
-      <h3>Calendrier vaccinal</h3>
-      <p>Rappels automatiques pour chaque vaccination. Newcastle, Gumboro, anti-coccidien.</p>
+
+    <!-- ==================== PAGE: TECHNIQUE ==================== -->
+    <div class="page" id="technique">
+      <div class="subpage-head">
+        <div class="status-bar" style="color:#fff;"><span class="time">14:30</span><span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+        <div class="back-btn" onclick="goTo('dashboard')"><i class="fas fa-arrow-left"></i></div>
+        <h2>Technique Élevage</h2>
+        <span class="head-icon">📘</span>
+      </div>
+      <div class="sub-content">
+        <div class="video-card">
+          <div class="video-thumb vt2">
+            <div class="wb-badge">📽️ Whiteboard</div>
+            <div class="play-circle"><i class="fas fa-play"></i></div>
+            <div class="video-label">🐣 Les 45 jours d'élevage</div>
+            <div class="video-duration">6:15</div>
+          </div>
+          <div class="video-info">
+            <h4>Cycle complet : du poussin au poulet</h4>
+            <p>Toutes les étapes jour par jour pour un élevage réussi à Madagascar</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-egg"></i> Phase 1 : Démarrage (J1 — J10)</h3>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Réception poussins:</strong> Vérifier la vivacité. Eau sucrée tiède immédiatement.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Température:</strong> 32-35°C. Chauffage lampe infra ou charbon.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Éclairage:</strong> 23h de lumière / 1h d'obscurité.</div></div>
+            <div class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Alimentation:</strong> Provende démarrage — Ad libitum (à volonté).</div></div>
+          </div>
+          <p class="mg">🇲🇬 Amin'ity dingana ity dia tena zava-dehibe ny hafanana. Raha mangatsiaka ny zanak'akoho dia mifanety, raha mafana loatra dia misaraka.</p>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-feather-alt"></i> Phase 2 : Croissance (J11 — J25)</h3>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Température:</strong> Baisser à 26-28°C progressivement.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Espace:</strong> Élargir la zone — 15 poulets/m² max.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Provende croissance:</strong> 20% protéine — 95g/tête/jour.</div></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-drumstick-bite"></i> Phase 3 : Finition (J26 — J42)</h3>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Provende finition:</strong> 18% protéine — 150g/tête/jour.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Poids cible:</strong> 2.0 — 2.5 kg vif à J42.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Préparation vente:</strong> Retirer aliments 8h avant abattage.</div></div>
+          </div>
+          <p class="mg">🇲🇬 Amin'ny J42 dia tokony ho 2 kg eo ny lanjan'ny akoho iray. Vonona hivarotra!</p>
+        </div>
+
+        <div class="alert-box warning">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>Conseil Madagascar:</strong> Les races Cobb 500 et Sasso sont les plus adaptées au climat malgache. Disponibles chez FIFAMANOR et AVIMAT.</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item" onclick="goTo('dashboard')"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item active"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center"><div class="bnav-center-btn" onclick="goTo('calculatrice')"><i class="fas fa-calculator"></i></div></div>
+        <div class="bnav-item" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+      </div>
     </div>
-    <div class="feature-card">
-      <div class="f-icon y"><i class="fas fa-coins"></i></div>
-      <h3>Prix du marché</h3>
-      <p>Prix en temps réel par région (Tana, Tamatave, Majunga) et simulateur de bénéfice.</p>
+
+    <!-- ==================== PAGE: SOIN ==================== -->
+    <div class="page" id="soin">
+      <div class="subpage-head" style="background:linear-gradient(135deg,#7c2d12,#ea580c);">
+        <div class="status-bar" style="color:#fff;"><span class="time">14:30</span><span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+        <div class="back-btn" onclick="goTo('dashboard')"><i class="fas fa-arrow-left"></i></div>
+        <h2>Soin & Santé</h2>
+        <span class="head-icon">💉</span>
+      </div>
+      <div class="sub-content">
+        <div class="video-card">
+          <div class="video-thumb vt4">
+            <div class="wb-badge">📽️ Whiteboard</div>
+            <div class="play-circle"><i class="fas fa-play"></i></div>
+            <div class="video-label">💉 Calendrier vaccinal complet</div>
+            <div class="video-duration">5:48</div>
+          </div>
+          <div class="video-info">
+            <h4>Vacciner ses poulets étape par étape</h4>
+            <p>Tout le programme vaccinal expliqué simplement</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-calendar-check"></i> Calendrier Vaccinal</h3>
+          <table class="data-table">
+            <thead><tr><th>Jour</th><th>Vaccin</th><th>Mode</th></tr></thead>
+            <tbody>
+              <tr><td><strong>J1</strong></td><td>Newcastle (HB1)</td><td>Gouttes oculaires</td></tr>
+              <tr><td><strong>J7</strong></td><td>Gumboro 1ère dose</td><td>Eau de boisson</td></tr>
+              <tr><td><strong>J14</strong></td><td>Gumboro rappel</td><td>Eau de boisson</td></tr>
+              <tr><td><strong>J21</strong></td><td>Newcastle (LaSota)</td><td>Eau de boisson</td></tr>
+              <tr><td><strong>J35</strong></td><td>Newcastle rappel</td><td>Eau de boisson</td></tr>
+            </tbody>
+          </table>
+          <p class="mg">🇲🇬 Vakisiny — Aza adino! Alohan'ny fanomezana vakisiny, esory ny rano 2 ora mialoha mba hisotroan'ny akoho rehetra.</p>
+        </div>
+
+        <div class="alert-box danger">
+          <i class="fas fa-skull-crossbones"></i>
+          <div><strong>Newcastle (Barika):</strong> Maladie n°1 à Madagascar! Peut tuer 100% du lot en 3 jours. Vaccinez TOUJOURS!</div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-virus"></i> Maladies fréquentes à Madagascar</h3>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num" style="background:linear-gradient(135deg,#dc2626,#ef4444);">!</div><div class="step-text"><strong>Newcastle (Barika):</strong> Toux, diarrhée verte, torticolis. MORTEL. → Vaccin obligatoire.</div></div>
+            <div class="step-item"><div class="step-num" style="background:linear-gradient(135deg,#d97706,#f59e0b);">!</div><div class="step-text"><strong>Gumboro:</strong> Diarrhée blanche, plumes ébouriffées. → Vaccin J7 + J14.</div></div>
+            <div class="step-item"><div class="step-num" style="background:linear-gradient(135deg,#d97706,#f59e0b);">!</div><div class="step-text"><strong>Coccidiose:</strong> Sang dans les selles. → Anti-coccidien tous les 15 jours.</div></div>
+            <div class="step-item"><div class="step-num" style="background:linear-gradient(135deg,#2563eb,#3b82f6);">i</div><div class="step-text"><strong>Mycoplasme:</strong> Éternuements, yeux gonflés. → Antibiotique (Tylosine).</div></div>
+          </div>
+        </div>
+
+        <div class="info-card" style="background:linear-gradient(135deg,#fef2f2,#fff);border:1px solid #fecaca;">
+          <h3 style="color:#dc2626;"><i class="fas fa-phone-alt" style="color:#dc2626;"></i> Urgence Vétérinaire</h3>
+          <div class="step-item" style="margin-bottom:8px;">
+            <div class="step-num" style="background:#dc2626;">📞</div>
+            <div class="step-text"><strong>Dr. Rabe — Vétérinaire</strong><br>Antananarivo • +261 34 00 000 00</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num" style="background:#d97706;">🏪</div>
+            <div class="step-text"><strong>Vetagro Pharma</strong><br>Analakely • +261 32 00 000 00</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item" onclick="goTo('dashboard')"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item active"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center"><div class="bnav-center-btn" onclick="goTo('calculatrice')"><i class="fas fa-calculator"></i></div></div>
+        <div class="bnav-item" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+      </div>
     </div>
-    <div class="feature-card">
-      <div class="f-icon p"><i class="fas fa-graduation-cap"></i></div>
-      <h3>Formation intégrée</h3>
-      <p>Guides pratiques, vidéos et conseils adaptés au contexte malgache.</p>
+
+    <!-- ==================== PAGE: ALIMENTATION ==================== -->
+    <div class="page" id="alimentation">
+      <div class="subpage-head" style="background:linear-gradient(135deg,#92400e,#d97706);">
+        <div class="status-bar" style="color:#fff;"><span class="time">14:30</span><span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+        <div class="back-btn" onclick="goTo('dashboard')"><i class="fas fa-arrow-left"></i></div>
+        <h2>Alimentation</h2>
+        <span class="head-icon">🌾</span>
+      </div>
+      <div class="sub-content">
+        <div class="video-card">
+          <div class="video-thumb vt3">
+            <div class="wb-badge">📽️ Whiteboard</div>
+            <div class="play-circle"><i class="fas fa-play"></i></div>
+            <div class="video-label">🌽 Fabriquer sa provende maison</div>
+            <div class="video-duration">7:22</div>
+          </div>
+          <div class="video-info">
+            <h4>Recette provende locale Madagascar</h4>
+            <p>Économisez 30% en fabriquant vous-même avec des ingrédients locaux</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-chart-bar"></i> Programme alimentaire</h3>
+          <table class="data-table">
+            <thead><tr><th>Phase</th><th>Jours</th><th>Protéine</th><th>g/tête/j</th></tr></thead>
+            <tbody>
+              <tr><td>🔵 Démarrage</td><td>J1-J10</td><td>22%</td><td>25g</td></tr>
+              <tr><td>🟠 Croissance</td><td>J11-J25</td><td>20%</td><td>95g</td></tr>
+              <tr><td>🔴 Finition</td><td>J26-J42</td><td>18%</td><td>150g</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-blender"></i> Recette locale — Finition (100kg)</h3>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">60</div><div class="step-text"><strong>kg Maïs concassé</strong> — 1 400 Ar/kg = 84 000 Ar</div></div>
+            <div class="step-item"><div class="step-num">22</div><div class="step-text"><strong>kg Tourteau de soja</strong> — 2 200 Ar/kg = 48 400 Ar</div></div>
+            <div class="step-item"><div class="step-num">10</div><div class="step-text"><strong>kg Son de riz</strong> — 600 Ar/kg = 6 000 Ar</div></div>
+            <div class="step-item"><div class="step-num">5</div><div class="step-text"><strong>kg Concentré 35%</strong> — 4 500 Ar/kg = 22 500 Ar</div></div>
+            <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong>kg Coquilles d'huîtres</strong> — 1 000 Ar/kg = 3 000 Ar</div></div>
+          </div>
+          <div class="profit-box" style="background:linear-gradient(135deg,#d97706,#f59e0b);">
+            <div class="pb-label">💸 Coût pour 100 kg de provende</div>
+            <div class="pb-value">163 900 Ar</div>
+            <div class="pb-sub">Soit 1 639 Ar/kg (vs 2 500 Ar/kg du commerce)</div>
+          </div>
+        </div>
+
+        <div class="alert-box success">
+          <i class="fas fa-leaf"></i>
+          <div><strong>Astuce:</strong> L'eau propre est aussi importante que la nourriture! Changez l'eau 2 fois par jour minimum. Ajoutez du vinaigre de cidre (1 cuillère/litre) pour la digestion.</div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-tint"></i> Consommation d'eau</h3>
+          <p>Un poulet boit <strong>2 fois</strong> la quantité de nourriture consommée.<br>
+          • J1-J10 : 50 ml/jour<br>
+          • J11-J25 : 190 ml/jour<br>
+          • J26-J42 : 300 ml/jour</p>
+          <p class="mg">🇲🇬 Ny rano madio dia tena ilaina. 50 akoho dia mila 15 litatra rano isan'andro amin'ny J35.</p>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item" onclick="goTo('dashboard')"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item active"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center"><div class="bnav-center-btn" onclick="goTo('calculatrice')"><i class="fas fa-calculator"></i></div></div>
+        <div class="bnav-item" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+      </div>
     </div>
-    <div class="feature-card">
-      <div class="f-icon r"><i class="fas fa-wifi"></i></div>
-      <h3>Mode hors-ligne</h3>
-      <p>Fonctionne sans internet. Synchronisation automatique quand le réseau revient.</p>
+
+    <!-- ==================== PAGE: VENTE ==================== -->
+    <div class="page" id="vente">
+      <div class="subpage-head" style="background:linear-gradient(135deg,#581c87,#9333ea);">
+        <div class="status-bar" style="color:#fff;"><span class="time">14:30</span><span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+        <div class="back-btn" onclick="goTo('dashboard')"><i class="fas fa-arrow-left"></i></div>
+        <h2>Vente & Marché</h2>
+        <span class="head-icon">💰</span>
+      </div>
+      <div class="sub-content">
+        <div class="video-card">
+          <div class="video-thumb vt5">
+            <div class="wb-badge">📽️ Whiteboard</div>
+            <div class="play-circle"><i class="fas fa-play"></i></div>
+            <div class="video-label">💰 Vendre et maximiser ses profits</div>
+            <div class="video-duration">5:10</div>
+          </div>
+          <div class="video-info">
+            <h4>Stratégies de vente à Madagascar</h4>
+            <p>Marchés, supermarchés, hôtels, restaurants — où vendre au meilleur prix</p>
+          </div>
+        </div>
+
+        <div class="info-card" style="background:linear-gradient(135deg,#052e16,#166534);color:#fff;">
+          <h3 style="color:#86efac;"><i class="fas fa-chart-line" style="color:#86efac;"></i> Prix moyen national</h3>
+          <div style="text-align:center;padding:10px 0;">
+            <div style="font-size:36px;font-weight:800;color:#86efac;">9 200 <span style="font-size:16px;color:#fff;opacity:0.7;">Ar/kg</span></div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;">
+              <span style="color:#86efac;">▲ +400 Ar</span> cette semaine
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-map-marked-alt"></i> Prix par région</h3>
+          <div class="sale-region">
+            <div class="sr-left"><div class="sr-name">🏙️ Antananarivo</div><div class="sr-loc">Anosibe / Analakely</div></div>
+            <div class="sr-right"><div class="sr-price">9 500 Ar</div><div class="sr-trend up">▲ +200</div></div>
+          </div>
+          <div class="sale-region">
+            <div class="sr-left"><div class="sr-name">🌊 Toamasina</div><div class="sr-loc">Bazar Be</div></div>
+            <div class="sr-right"><div class="sr-price">8 800 Ar</div><div class="sr-trend up">▲ +100</div></div>
+          </div>
+          <div class="sale-region">
+            <div class="sr-left"><div class="sr-name">☀️ Mahajanga</div><div class="sr-loc">Mahabibo</div></div>
+            <div class="sr-right"><div class="sr-price">9 200 Ar</div><div class="sr-trend down">▼ -150</div></div>
+          </div>
+          <div class="sale-region">
+            <div class="sr-left"><div class="sr-name">🏔️ Antsirabe</div><div class="sr-loc">Asabotsy</div></div>
+            <div class="sr-right"><div class="sr-price">8 500 Ar</div><div class="sr-trend up">▲ +300</div></div>
+          </div>
+          <div class="sale-region">
+            <div class="sr-left"><div class="sr-name">🌴 Fianarantsoa</div><div class="sr-loc">Alakamisy</div></div>
+            <div class="sr-right"><div class="sr-price">8 700 Ar</div><div class="sr-trend up">▲ +150</div></div>
+          </div>
+        </div>
+
+        <div class="info-card" style="background:#fefce8;border:1px solid #fde68a;">
+          <h3 style="color:#92400e;"><i class="fas fa-coins" style="color:#d97706;"></i> Simulation bénéfice (250 poulets)</h3>
+          <table class="data-table">
+            <tbody>
+              <tr><td>🐣 250 poussins × 2 800 Ar</td><td style="text-align:right;color:#dc2626;font-weight:700;">-700 000 Ar</td></tr>
+              <tr><td>🌾 Provende totale (42j)</td><td style="text-align:right;color:#dc2626;font-weight:700;">-1 230 000 Ar</td></tr>
+              <tr><td>💉 Vaccins & soins</td><td style="text-align:right;color:#dc2626;font-weight:700;">-85 000 Ar</td></tr>
+              <tr><td>🏡 Amortissement bâtiment</td><td style="text-align:right;color:#dc2626;font-weight:700;">-50 000 Ar</td></tr>
+              <tr style="border-top:2px solid #d97706;"><td><strong>Total dépenses</strong></td><td style="text-align:right;color:#dc2626;font-weight:700;"><strong>-2 065 000 Ar</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="profit-box" style="margin-top:14px;">
+            <div class="pb-label">Revenu: 245 poulets × 2.2kg × 9 200 Ar</div>
+            <div class="pb-value">+ 4 959 200 Ar</div>
+            <div class="pb-sub">🎉 Bénéfice net: <strong>+ 2 894 200 Ar</strong></div>
+          </div>
+        </div>
+
+        <div class="alert-box success">
+          <i class="fas fa-handshake"></i>
+          <div><strong>Conseil vente:</strong> Contactez les supermarchés (Shoprite, Score, Leader Price) et les hôtels-restaurants pour des contrats réguliers à prix fixe.</div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item" onclick="goTo('dashboard')"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center"><div class="bnav-center-btn" onclick="goTo('calculatrice')"><i class="fas fa-calculator"></i></div></div>
+        <div class="bnav-item active" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+      </div>
     </div>
-  </div>
+
+    <!-- ==================== PAGE: CALCULATRICE ==================== -->
+    <div class="page" id="calculatrice">
+      <div class="subpage-head" style="background:linear-gradient(135deg,#0c4a6e,#0ea5e9);">
+        <div class="status-bar" style="color:#fff;"><span class="time">14:30</span><span class="icons"><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span></div>
+        <div class="back-btn" onclick="goTo('dashboard')"><i class="fas fa-arrow-left"></i></div>
+        <h2>Calculatrice Élevage</h2>
+        <span class="head-icon">🧮</span>
+      </div>
+      <div class="sub-content">
+        <div class="video-card">
+          <div class="video-thumb vt6">
+            <div class="wb-badge">📽️ Whiteboard</div>
+            <div class="play-circle"><i class="fas fa-play"></i></div>
+            <div class="video-label">🧮 Calculer son bénéfice</div>
+            <div class="video-duration">3:45</div>
+          </div>
+          <div class="video-info">
+            <h4>Comment calculer rentabilité et coûts</h4>
+            <p>Méthode simple pour savoir si votre élevage est rentable</p>
+          </div>
+        </div>
+
+        <div class="calc-display">
+          <div class="calc-label">Résultat</div>
+          <div class="calc-result" id="calc-screen">0</div>
+          <div class="calc-unit">Ariary (Ar)</div>
+        </div>
+
+        <div class="calc-keypad">
+          <button class="calc-key num" onclick="calcInput('7')">7</button>
+          <button class="calc-key num" onclick="calcInput('8')">8</button>
+          <button class="calc-key num" onclick="calcInput('9')">9</button>
+          <button class="calc-key op" onclick="calcInput('÷')">÷</button>
+          <button class="calc-key num" onclick="calcInput('4')">4</button>
+          <button class="calc-key num" onclick="calcInput('5')">5</button>
+          <button class="calc-key num" onclick="calcInput('6')">6</button>
+          <button class="calc-key op" onclick="calcInput('×')">×</button>
+          <button class="calc-key num" onclick="calcInput('1')">1</button>
+          <button class="calc-key num" onclick="calcInput('2')">2</button>
+          <button class="calc-key num" onclick="calcInput('3')">3</button>
+          <button class="calc-key op" onclick="calcInput('-')">-</button>
+          <button class="calc-key clear" onclick="calcClear()">C</button>
+          <button class="calc-key num" onclick="calcInput('0')">0</button>
+          <button class="calc-key eq" onclick="calcEqual()">=</button>
+          <button class="calc-key op" onclick="calcInput('+')">+</button>
+        </div>
+
+        <div class="info-card">
+          <h3><i class="fas fa-bolt"></i> Calculs rapides</h3>
+          <p style="margin-bottom:8px;font-size:12px;color:#6b7280;">Appuyez pour calculer automatiquement</p>
+          <div class="preset-grid">
+            <div class="preset-btn" onclick="quickCalc(50)">
+              <div class="pv">50 🐔</div>
+              <div class="pl">Coût total élevage</div>
+            </div>
+            <div class="preset-btn" onclick="quickCalc(100)">
+              <div class="pv">100 🐔</div>
+              <div class="pl">Coût total élevage</div>
+            </div>
+            <div class="preset-btn" onclick="quickCalc(250)">
+              <div class="pv">250 🐔</div>
+              <div class="pl">Coût total élevage</div>
+            </div>
+            <div class="preset-btn" onclick="quickCalc(500)">
+              <div class="pv">500 🐔</div>
+              <div class="pl">Coût total élevage</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card" id="quick-result" style="display:none;">
+          <h3><i class="fas fa-receipt"></i> Résultat — <span id="qr-nb">0</span> poulets</h3>
+          <table class="data-table" id="qr-table">
+          </table>
+          <div class="profit-box" id="qr-profit" style="margin-top:12px;">
+            <div class="pb-label">Bénéfice net estimé</div>
+            <div class="pb-value" id="qr-benef">0 Ar</div>
+            <div class="pb-sub" id="qr-roi">ROI: 0%</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="bnav-item" onclick="goTo('dashboard')"><i class="fas fa-home"></i><span>Accueil</span></div>
+        <div class="bnav-item"><i class="fas fa-book"></i><span>Guide</span></div>
+        <div class="bnav-center"><div class="bnav-center-btn active" style="border-color:#0ea5e9;"><i class="fas fa-calculator"></i></div></div>
+        <div class="bnav-item" onclick="goTo('vente')"><i class="fas fa-store"></i><span>Marché</span></div>
+        <div class="bnav-item"><i class="fas fa-user"></i><span>Profil</span></div>
+      </div>
+    </div>
+
+  </div><!-- screen -->
+</div><!-- phone -->
+
+<div class="app-title-bar" style="margin-top:30px;">
+  <p>Prototype conçu par <strong style="color:#fbbf24;">AndyR</strong> • v1.0 • Madagascar 🇲🇬</p>
 </div>
 
 <script>
-function showScreen(id) {
-  document.querySelectorAll('.screen-page').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + id).classList.add('active');
+// ===== NAVIGATION =====
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.getElementById(pageId).scrollTop = 0;
+}
+
+// ===== LOGIN =====
+function doLogin() {
+  const name = document.getElementById('inp-name').value || 'Rakoto Andry';
+  const phone = document.getElementById('inp-phone').value || '34 00 000 00';
+  const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().substring(0,2) || 'RA';
   
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
+  document.getElementById('dash-uname').textContent = name;
+  document.getElementById('dash-initials').textContent = initials;
+  goTo('dashboard');
+}
+
+// ===== LANGUAGE SWITCH =====
+let currentLang = 'fr';
+
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  if(lang === 'mg') {
+    document.getElementById('lbl-name').textContent = '👤 Ny anaranao feno';
+    document.getElementById('lbl-phone').textContent = '📱 Laharana finday';
+    document.getElementById('lbl-region').textContent = '📍 Faritra misy anao';
+    document.getElementById('btn-login-text').textContent = 'Hiditra — Connexion';
+    document.getElementById('lnk-register').textContent = 'Hamorona kaonty';
+    document.getElementById('inp-name').placeholder = 'Oh: Rakoto Andry';
+    document.getElementById('inp-region').placeholder = 'Oh: Antananarivo';
+  } else {
+    document.getElementById('lbl-name').textContent = '👤 Votre nom complet';
+    document.getElementById('lbl-phone').textContent = '📱 Numéro de téléphone';
+    document.getElementById('lbl-region').textContent = '📍 Votre région';
+    document.getElementById('btn-login-text').textContent = 'Hiditra — Se connecter';
+    document.getElementById('lnk-register').textContent = 'Créer un compte';
+    document.getElementById('inp-name').placeholder = 'Ex: Rakoto Andry';
+    document.getElementById('inp-region').placeholder = 'Ex: Antananarivo';
+  }
+}
+
+function switchDashLang(lang, btn) {
+  document.querySelectorAll('.dl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentLang = lang;
+  
+  document.querySelectorAll('.mc-title').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang) || el.textContent;
+  });
+  document.querySelectorAll('.mc-sub').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang) || el.textContent;
+  });
+  
+  document.getElementById('menu-title').textContent = lang === 'mg' ? '📋 Menu lehibe' : '📋 Menu principal';
+  document.getElementById('dash-greet').textContent = lang === 'mg' ? 'Manao ahoana 👋' : 'Bonjour 👋';
+}
+
+// ===== CALCULATOR =====
+let calcExpression = '';
+
+function calcInput(val) {
+  calcExpression += val;
+  document.getElementById('calc-screen').textContent = calcExpression;
+}
+
+function calcClear() {
+  calcExpression = '';
+  document.getElementById('calc-screen').textContent = '0';
+}
+
+function calcEqual() {
+  try {
+    let expr = calcExpression.replace(/×/g, '*').replace(/÷/g, '/');
+    let result = eval(expr);
+    document.getElementById('calc-screen').textContent = Number(result).toLocaleString('fr-FR');
+    calcExpression = String(result);
+  } catch(e) {
+    document.getElementById('calc-screen').textContent = 'Erreur';
+    calcExpression = '';
+  }
+}
+
+// ===== QUICK CALC =====
+function quickCalc(nb) {
+  const poussin = nb * 2800;
+  const provende = nb * 4920; // ~4920 Ar/tête pour 42j
+  const vaccin = nb * 340;
+  const batiment = nb * 1000;
+  const divers = nb * 500;
+  const totalDepense = poussin + provende + vaccin + batiment + divers;
+  
+  const mortalite = Math.round(nb * 0.02);
+  const vendus = nb - mortalite;
+  const poidsMoy = 2.2;
+  const prixKg = 9200;
+  const revenu = vendus * poidsMoy * prixKg;
+  const benef = revenu - totalDepense;
+  const roi = Math.round((benef / totalDepense) * 100);
+  
+  document.getElementById('qr-nb').textContent = nb;
+  document.getElementById('qr-table').innerHTML = `
+    <thead><tr><th>Poste</th><th style="text-align:right">Montant</th></tr></thead>
+    <tbody>
+      <tr><td>🐣 ${nb} poussins × 2 800</td><td style="text-align:right;color:#dc2626">-${poussin.toLocaleString('fr-FR')} Ar</td></tr>
+      <tr><td>🌾 Provende (42j)</td><td style="text-align:right;color:#dc2626">-${provende.toLocaleString('fr-FR')} Ar</td></tr>
+      <tr><td>💉 Vaccins & soins</td><td style="text-align:right;color:#dc2626">-${vaccin.toLocaleString('fr-FR')} Ar</td></tr>
+      <tr><td>🏡 Bâtiment</td><td style="text-align:right;color:#dc2626">-${batiment.toLocaleString('fr-FR')} Ar</td></tr>
+      <tr><td>📦 Divers</td><td style="text-align:right;color:#dc2626">-${divers.toLocaleString('fr-FR')} Ar</td></tr>
+      <tr style="border-top:2px solid #22c55e"><td><strong>TOTAL DÉPENSES</strong></td><td style="text-align:right;color:#dc2626;font-weight:700"><strong>-${totalDepense.toLocaleString('fr-FR')} Ar</strong></td></tr>
+      <tr><td><strong>REVENU (${vendus}×${poidsMoy}kg×${prixKg.toLocaleString('fr-FR')})</strong></td><td style="text-align:right;color:#16a34a;font-weight:700"><strong>+${Math.round(revenu).toLocaleString('fr-FR')} Ar</strong></td></tr>
+    </tbody>
+  `;
+  document.getElementById('qr-benef').textContent = '+ ' + Math.round(benef).toLocaleString('fr-FR') + ' Ar';
+  document.getElementById('qr-roi').textContent = 'ROI: ' + roi + '% • en 42 jours';
+  document.getElementById('quick-result').style.display = 'block';
+  
+  document.getElementById('quick-result').scrollIntoView({behavior:'smooth'});
 }
 </script>
-
 </body>
 </html>
